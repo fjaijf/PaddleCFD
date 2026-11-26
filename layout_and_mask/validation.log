@@ -1,0 +1,93 @@
+/home/vipuser/anaconda3/envs/paddlecfd/lib/python3.10/site-packages/paddle/utils/cpp_extension/extension_utils.py:711: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+W1126 02:52:16.282080 26333 gpu_resources.cc:119] Please NOTE: device: 0, GPU Compute Capability: 8.0, Driver API Version: 12.0, Runtime API Version: 11.8
+W1126 02:52:16.282931 26333 gpu_resources.cc:164] device: 0, cuDNN Version: 8.9.
+inference compiler mode: none (backend=None)
+W1126 02:52:17.418326 26333 gpu_resources.cc:306] WARNING: device: 0. The installed Paddle is compiled with CUDNN 8.9, but CUDNN version in your machine is 8.9, which may cause serious incompatible bug. Please recompile or reinstall Paddle with compatible CUDNN version.
+[
+  {
+    "synthetic_padding": false,
+    "samples": [
+      0
+    ],
+    "max_abs_diff": 0.0,
+    "output_shape": [
+      3586,
+      1
+    ],
+    "has_padding": false
+  },
+  {
+    "synthetic_padding": false,
+    "samples": [
+      0,
+      1,
+      2
+    ],
+    "max_abs_diff": 0.0,
+    "output_shape": [
+      10758,
+      1
+    ],
+    "has_padding": false
+  },
+  {
+    "gradient_parameter": "grid_encoder.type_token",
+    "max_abs_diff": 2.3628672352060676e-09
+  },
+  {
+    "gradient_parameter": "mesh_encoder.mlp.fc1.weight",
+    "max_abs_diff": 6.984919309616089e-09
+  },
+  {
+    "gradient_parameter": "latent.input_proj.proj.weight",
+    "max_abs_diff": 3.934837877750397e-08
+  },
+  {
+    "gradient_parameter": "decoder.pred.proj.bias",
+    "max_abs_diff": 0.0
+  },
+  {
+    "synthetic_padding": false,
+    "samples": [
+      0,
+      0
+    ],
+    "max_abs_diff": 0.0,
+    "output_shape": [
+      7172,
+      1
+    ],
+    "has_padding": false
+  },
+  {
+    "synthetic_padding": true,
+    "samples": [
+      0,
+      1,
+      2
+    ],
+    "max_abs_diff": 0.0,
+    "output_shape": [
+      10707,
+      1
+    ],
+    "has_padding": true
+  },
+  {
+    "gradient_parameter": "grid_encoder.type_token",
+    "max_abs_diff": 2.3283064365386963e-09
+  },
+  {
+    "gradient_parameter": "mesh_encoder.mlp.fc1.weight",
+    "max_abs_diff": 6.788468454033136e-09
+  },
+  {
+    "gradient_parameter": "latent.input_proj.proj.weight",
+    "max_abs_diff": 3.702007234096527e-08
+  },
+  {
+    "gradient_parameter": "decoder.pred.proj.bias",
+    "max_abs_diff": 0.0
+  }
+]

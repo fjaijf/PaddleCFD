@@ -1,0 +1,24 @@
+{
+  "state": "complete",
+  "completed": [
+    {
+      "task": "eval",
+      "exit_code": 0
+    },
+    {
+      "task": "batch16_grad",
+      "exit_code": 0
+    }
+  ],
+  "forward_against_previously_tested_optimized_source": {
+    "count": 189,
+    "bitwise_equal": true,
+    "max_absolute_diff": 0.0
+  },
+  "batch16_grad_against_previously_tested_optimized_source": {
+    "parameters": 265,
+    "max_absolute_diff": 1.3795215636491776e-08,
+    "bitwise_equal": false
+  },
+  "candidate_sources_verified": true
+}

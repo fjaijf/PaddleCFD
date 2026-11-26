@@ -1,0 +1,23 @@
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='pypi.org', port=443): Read timed out. (read timeout=15)")': /simple/einops/
+Collecting einops==0.8.0
+  Downloading einops-0.8.0-py3-none-any.whl (43 kB)
+Collecting kappamodules==0.1.87
+  Downloading kappamodules-0.1.87-py3-none-any.whl (69 kB)
+Collecting kappaschedules
+  Downloading kappaschedules-0.0.31-py3-none-any.whl (18 kB)
+Collecting kappautils
+  Downloading kappautils-0.0.7-py3-none-any.whl (9.4 kB)
+Collecting kappaconfig
+  Downloading kappaconfig-1.0.31-py3-none-any.whl (30 kB)
+Collecting kappadata
+  Downloading kappadata-1.4.15-py3-none-any.whl (144 kB)
+Collecting kappaprofiler
+  Downloading kappaprofiler-1.0.11-py3-none-any.whl (8.0 kB)
+Collecting torch_geometric
+  Downloading torch_geometric-2.6.1-py3-none-any.whl (1.1 MB)
+Collecting timm
+  Downloading timm-1.0.30-py3-none-any.whl (2.7 MB)
+Installing collected packages: torch-geometric, timm, kappautils, kappaschedules, kappaprofiler, kappamodules, kappadata, kappaconfig, einops
+Successfully installed einops-0.8.0 kappaconfig-1.0.31 kappadata-1.4.15 kappamodules-0.1.87 kappaprofiler-1.0.11 kappaschedules-0.0.31 kappautils-0.0.7 timm-1.0.30 torch-geometric-2.6.1
+WARNING: You are using pip version 21.2.3; however, version 26.0.1 is available.
+You should consider upgrading via the '/root/baidu_98_CFD/PaddleCFD/output/UPT/torch_alignment/20261126/torch_env/bin/python -m pip install --upgrade pip' command.

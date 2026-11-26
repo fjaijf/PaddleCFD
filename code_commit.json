@@ -1,0 +1,13 @@
+{
+  "commit": "ade9887bd977b44bc24318eb3920856b1b3cbf2c",
+  "branch": "codex/upt-cinn-layout-optimization",
+  "files": [
+    "examples/UPT/datasets/collators/rans_simformer_nognn_collator.py",
+    "ppcfd/models/UPT/encoders/rans_perceiver.py",
+    "ppcfd/models/UPT/decoders/rans_perceiver.py",
+    "ppcfd/models/UPT/composite/rans_simformer_nognn_sdf_model.py",
+    "examples/UPT/trainers/rans_simformer_nognn_sdf_trainer.py",
+    "examples/UPT/eval.py",
+    "source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py"
+  ]
+}

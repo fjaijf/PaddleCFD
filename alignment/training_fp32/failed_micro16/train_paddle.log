@@ -1,0 +1,48 @@
+/home/vipuser/anaconda3/envs/paddlecfd/lib/python3.10/site-packages/paddle/utils/cpp_extension/extension_utils.py:711: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+W1126 09:06:26.312186 84326 gpu_resources.cc:119] Please NOTE: device: 0, GPU Compute Capability: 8.0, Driver API Version: 12.0, Runtime API Version: 11.8
+W1126 09:06:26.313875 84326 gpu_resources.cc:164] device: 0, cuDNN Version: 8.9.
+W1126 09:06:33.196218 84326 gpu_resources.cc:306] WARNING: device: 0. The installed Paddle is compiled with CUDNN 8.9, but CUDNN version in your machine is 8.9, which may cause serious incompatible bug. Please recompile or reinstall Paddle with compatible CUDNN version.
+W1126 09:06:50.210623 84326 backward.cc:441] While running Node (SoftmaxGradNode) raises a std::exception: paddle::memory::allocation::BadAlloc
+Traceback (most recent call last):
+  File "/root/baidu_98_CFD/PaddleCFD/output/UPT/torch_alignment/20261126/alignment_worker.py", line 195, in <module>
+    loss.backward();step_loss+=float(raw_loss.item())*len(cpu(y))/total_points;count+=len(sub)
+  File "/home/vipuser/anaconda3/envs/paddlecfd/lib/python3.10/site-packages/decorator.py", line 235, in fun
+    return caller(func, *(extras + args), **kw)
+  File "/home/vipuser/anaconda3/envs/paddlecfd/lib/python3.10/site-packages/paddle/base/wrapped_decorator.py", line 40, in __impl__
+    return wrapped_func(*args, **kwargs)
+  File "/home/vipuser/anaconda3/envs/paddlecfd/lib/python3.10/site-packages/paddle/base/framework.py", line 704, in __impl__
+    return func(*args, **kwargs)
+  File "/home/vipuser/anaconda3/envs/paddlecfd/lib/python3.10/site-packages/paddle/base/dygraph/tensor_patch_methods.py", line 357, in backward
+    core.eager.run_backward([self], grad_tensor, retain_graph)
+MemoryError: 
+
+--------------------------------------
+C++ Traceback (most recent call last):
+--------------------------------------
+0   egr::Backward(std::vector<paddle::Tensor, std::allocator<paddle::Tensor> > const&, std::vector<paddle::Tensor, std::allocator<paddle::Tensor> > const&, bool)
+1   egr::RunBackward(std::vector<paddle::Tensor, std::allocator<paddle::Tensor> > const&, std::vector<paddle::Tensor, std::allocator<paddle::Tensor> > const&, bool, bool, std::vector<paddle::Tensor, std::allocator<paddle::Tensor> > const&, bool, std::vector<paddle::Tensor, std::allocator<paddle::Tensor> > const&)
+2   SoftmaxGradNode::operator()(paddle::small_vector<std::vector<paddle::Tensor, std::allocator<paddle::Tensor> >, 15u>&, bool, bool)
+3   paddle::experimental::softmax_grad(paddle::Tensor const&, paddle::Tensor const&, int, paddle::Tensor*)
+4   void phi::SoftmaxGradGPUDNNKernel<float, phi::GPUContext>(phi::GPUContext const&, phi::DenseTensor const&, phi::DenseTensor const&, int, phi::DenseTensor*)
+5   float* phi::DeviceContext::Alloc<float>(phi::TensorBase*, unsigned long, bool) const
+6   phi::DenseTensor::AllocateFrom(phi::Allocator*, phi::DataType, unsigned long, bool)
+7   paddle::memory::allocation::Allocator::Allocate(unsigned long)
+8   paddle::memory::allocation::StatAllocator::AllocateImpl(unsigned long)
+9   paddle::memory::allocation::Allocator::Allocate(unsigned long)
+10  paddle::memory::allocation::Allocator::Allocate(unsigned long)
+11  std::string phi::enforce::GetCompleteTraceBackString<std::string >(std::string&&, char const*, int)
+12  common::enforce::GetCurrentTraceBackString[abi:cxx11](bool)
+
+----------------------
+Error Message Summary:
+----------------------
+ResourceExhaustedError: 
+
+Out of memory error on GPU 0. Cannot allocate 3.939697GB memory on GPU 0, 77.238037GB memory has been allocated and available memory is only 1.946838GB.
+
+Please check whether there is any other process using GPU 0.
+1. If yes, please stop them, or start PaddlePaddle on another GPU.
+2. If no, please decrease the batch size of your model. 
+ (at ../paddle/phi/core/memory/allocation/cuda_allocator.cc:71)
+

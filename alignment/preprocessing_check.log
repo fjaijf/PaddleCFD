@@ -1,0 +1,52 @@
+{
+  "train": {
+    "pressure": {
+      "max_absolute_diff": 0.0,
+      "shape": [
+        3586
+      ]
+    },
+    "mesh_pos": {
+      "max_absolute_diff": 0.0,
+      "shape": [
+        3586,
+        3
+      ]
+    },
+    "sdf": {
+      "max_absolute_diff": 2.9802322387695312e-08,
+      "shape": [
+        32,
+        32,
+        32,
+        4
+      ]
+    }
+  },
+  "test": {
+    "pressure": {
+      "max_absolute_diff": 0.0,
+      "shape": [
+        3586
+      ]
+    },
+    "mesh_pos": {
+      "max_absolute_diff": 0.0,
+      "shape": [
+        3586,
+        3
+      ]
+    },
+    "sdf": {
+      "max_absolute_diff": 2.9802322387695312e-08,
+      "shape": [
+        32,
+        32,
+        32,
+        4
+      ]
+    }
+  },
+  "method_source_sha256": "056b1d94ff8240527c27be0eccb58dc30af2df6bb9cde8621600a22c4c6f8f6d",
+  "note": "Executes original AST method bodies unchanged, with torch.load returning identical exported raw arrays. Two representative raw samples; all model checks use identical canonical inputs."
+}

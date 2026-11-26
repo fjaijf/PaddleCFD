@@ -1,0 +1,24 @@
+{
+  "fp32_control_gradient": {
+    "parameters": 265,
+    "max_absolute_diff": 1.0132789611816406e-06,
+    "global_relative_l2": 3.5022811047128565e-06,
+    "all_parameters_bitwise_equal": false
+  },
+  "optimization_inference_regression": {
+    "samples": 189,
+    "max_absolute_diff": 0.0,
+    "bitwise_equal": true
+  },
+  "optimization_batch16_gradient_regression": {
+    "parameters": 265,
+    "max_absolute_diff": 1.234002411365509e-08,
+    "global_relative_l2": 3.232938011083518e-07,
+    "all_parameters_bitwise_equal": false
+  },
+  "optimization_batch16_loss_regression": {
+    "legacy_loss": 0.563016951084137,
+    "optimized_loss": 0.563016951084137,
+    "absolute_difference": 0.0
+  }
+}

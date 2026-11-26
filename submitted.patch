@@ -1,0 +1,453 @@
+commit ade9887bd977b44bc24318eb3920856b1b3cbf2c
+Author:     guhexiang <1121378443@qq.com>
+AuthorDate: Thu Nov 26 17:51:07 2026 +0800
+Commit:     guhexiang <1121378443@qq.com>
+CommitDate: Thu Nov 26 17:51:07 2026 +0800
+
+    Optimize UPT batching layout for CINN and fix padded attention
+
+diff --git a/examples/UPT/datasets/collators/rans_simformer_nognn_collator.py b/examples/UPT/datasets/collators/rans_simformer_nognn_collator.py
+index 51c9ede..70c85e9 100644
+--- a/examples/UPT/datasets/collators/rans_simformer_nognn_collator.py
++++ b/examples/UPT/datasets/collators/rans_simformer_nognn_collator.py
+@@ -17,7 +17,7 @@ def paddle_pad_sequence(sequences, batch_first=True, padding_value=0.0):
+         # 填充列表格式：[倒数第一维开头, 倒数第一维结束, 倒数第二维开头, 倒数第二维结束...]
+         # 这里倒数第一维（D）不补，倒数第二维（L）末尾补 (max_len - s.shape[0])
+         pad_size = [0, 0, 0, max_len - s.shape[0]] 
+-        padded_s = F.pad(s, pad=pad_size, value=padding_value)
++        padded_s = F.pad(s, pad=pad_size, value=padding_value, pad_from_left_axis=False)
+         padded_seqs.append(padded_s)
+     
+     # 3. 堆叠成一个 Batch
+@@ -65,6 +65,23 @@ class RansSimformerNognnCollator(KDSingleCollator):
+             start = end
+             cur_batch_idx += 1
+         ctx["batch_idx"] = batch_idx
++        # Compute layout from host-side lengths, outside the compiled forward.
++        max_mesh_len = max(mesh_lens)
++        dense_indices, dense_mask = [], []
++        offset = 0
++        for length in mesh_lens:
++            dense_indices.append(list(range(offset, offset + length)) + [0] * (max_mesh_len - length))
++            dense_mask.append([True] * length + [False] * (max_mesh_len - length))
++            offset += length
++        ctx["mesh_dense_indices"] = paddle.to_tensor(dense_indices, dtype="int64")
++        ctx["mesh_dense_mask"] = (
++            paddle.to_tensor(dense_mask, dtype="bool")
++            if any(length != max_mesh_len for length in mesh_lens) else None
++        )
++        ctx["query_keep_indices"] = paddle.to_tensor(
++            [i * max(query_lens) + j for i, length in enumerate(query_lens) for j in range(length)],
++            dtype="int64",
++        )
+         query_batch_idx = paddle.empty([sum(query_lens)], dtype=paddle.int64)
+         start = 0
+         cur_query_batch_idx = 0
+diff --git a/examples/UPT/eval.py b/examples/UPT/eval.py
+index 2b41ee1..3afba2f 100644
+--- a/examples/UPT/eval.py
++++ b/examples/UPT/eval.py
+@@ -183,23 +183,41 @@ def denormalize(tensor, dataset, device):
+     return tensor * dataset.std.to(device) + dataset.mean.to(device)
+ 
+ 
+-def infer_sample(model, dataset, wrapped_dataset, collator, sample_idx, device):
++def prepare_sample_inputs(wrapped_dataset, collator, sample_idx, device):
++    """Collate one sample and move all model inputs to the target device."""
+     batch, ctx = collator([wrapped_dataset[sample_idx]])
++    model_inputs = {
++        "mesh_pos": batch_item(batch, "mesh_pos", device),
++        "sdf": batch_item(batch, "sdf", device),
++        "query_pos": batch_item(batch, "query_pos", device),
++        "batch_idx": ctx["batch_idx"].to(device),
++        "unbatch_idx": ctx["unbatch_idx"].to(device),
++        "unbatch_select": ctx["unbatch_select"].to(device),
++        "mesh_dense_indices": ctx["mesh_dense_indices"].to(device) if "mesh_dense_indices" in ctx else None,
++        "mesh_dense_mask": ctx["mesh_dense_mask"].to(device) if ctx.get("mesh_dense_mask") is not None else None,
++        "query_keep_indices": ctx["query_keep_indices"].to(device) if "query_keep_indices" in ctx else None,
++    }
++    target = batch_item(batch, "pressure", device).squeeze(1)
++    query_pos = model_inputs["query_pos"][0, : len(target)]
++    return model_inputs, target, query_pos
+ 
++
++def forward_model(model, model_inputs):
++    """Run the model forward path shared by evaluation and benchmarking."""
+     with paddle.no_grad():
+-        prediction = model(
+-            mesh_pos=batch_item(batch, "mesh_pos", device),
+-            sdf=batch_item(batch, "sdf", device),
+-            query_pos=batch_item(batch, "query_pos", device),
+-            batch_idx=ctx["batch_idx"].to(device),
+-            unbatch_idx=ctx["unbatch_idx"].to(device),
+-            unbatch_select=ctx["unbatch_select"].to(device),
+-        )["x_hat"].squeeze(1)
++        return model(**model_inputs)["x_hat"].squeeze(1)
+ 
+-    target = batch_item(batch, "pressure", device).squeeze(1)
++
++def infer_sample(model, dataset, wrapped_dataset, collator, sample_idx, device):
++    model_inputs, target, query_pos = prepare_sample_inputs(
++        wrapped_dataset=wrapped_dataset,
++        collator=collator,
++        sample_idx=sample_idx,
++        device=device,
++    )
++    prediction = forward_model(model=model, model_inputs=model_inputs)
+     prediction = denormalize(prediction, dataset, device)
+     target = denormalize(target, dataset, device)
+-    query_pos = batch_item(batch, "query_pos", device)[0, : len(prediction)]
+     return prediction, target, query_pos
+ 
+ 
+diff --git a/examples/UPT/trainers/rans_simformer_nognn_sdf_trainer.py b/examples/UPT/trainers/rans_simformer_nognn_sdf_trainer.py
+index f36f12d..d9a20dc 100644
+--- a/examples/UPT/trainers/rans_simformer_nognn_sdf_trainer.py
++++ b/examples/UPT/trainers/rans_simformer_nognn_sdf_trainer.py
+@@ -74,6 +74,9 @@ class RansSimformerNognnSdfTrainer(SgdTrainer):
+                 unbatch_select=ctx["unbatch_select"].to(
+                     self.model.device
+                 ),
++                mesh_dense_indices=ctx["mesh_dense_indices"].to(self.model.device) if "mesh_dense_indices" in ctx else None,
++                mesh_dense_mask=ctx["mesh_dense_mask"].to(self.model.device) if ctx.get("mesh_dense_mask") is not None else None,
++                query_keep_indices=ctx["query_keep_indices"].to(self.model.device) if "query_keep_indices" in ctx else None,
+                 target=self.to_device(item="pressure", batch=batch),
+             )
+ 
+diff --git a/ppcfd/models/UPT/composite/rans_simformer_nognn_sdf_model.py b/ppcfd/models/UPT/composite/rans_simformer_nognn_sdf_model.py
+index 8d0d313..aee5c90 100644
+--- a/ppcfd/models/UPT/composite/rans_simformer_nognn_sdf_model.py
++++ b/ppcfd/models/UPT/composite/rans_simformer_nognn_sdf_model.py
+@@ -15,24 +15,14 @@ class RansSimformerNognnSdfModel(CompositeModelBase):
+             data_container=self.data_container,
+         )
+         self.grid_encoder = create(grid_encoder, model_from_kwargs, **common_kwargs)
+-        self.mesh_encoder = create(
+-            mesh_encoder,
+-            model_from_kwargs,
+-            input_shape=self.input_shape,
+-            **common_kwargs
+-        )
+-        self.latent = create(
+-            latent,
+-            model_from_kwargs,
+-            input_shape=self.mesh_encoder.output_shape,
+-            **common_kwargs
+-        )
++        self.mesh_encoder = create(mesh_encoder, model_from_kwargs, input_shape=self.input_shape, **common_kwargs)
++        self.latent = create(latent, model_from_kwargs, input_shape=self.mesh_encoder.output_shape, **common_kwargs)
+         self.decoder = create(
+             decoder,
+             model_from_kwargs,
+             **common_kwargs,
+             input_shape=self.latent.output_shape,
+-            output_shape=self.output_shape
++            output_shape=self.output_shape,
+         )
+ 
+     @property
+@@ -44,10 +34,26 @@ class RansSimformerNognnSdfModel(CompositeModelBase):
+             decoder=self.decoder,
+         )
+ 
+-    def forward(self, mesh_pos, sdf, query_pos, batch_idx, unbatch_idx, unbatch_select):
++    def forward(
++        self,
++        mesh_pos,
++        sdf,
++        query_pos,
++        batch_idx,
++        unbatch_idx,
++        unbatch_select,
++        mesh_dense_indices=None,
++        mesh_dense_mask=None,
++        query_keep_indices=None,
++    ):
+         outputs = {}
+         grid_embed = self.grid_encoder(sdf)
+-        mesh_embed = self.mesh_encoder(mesh_pos=mesh_pos, batch_idx=batch_idx)
++        mesh_embed = self.mesh_encoder(
++            mesh_pos=mesh_pos,
++            batch_idx=batch_idx,
++            mesh_dense_indices=mesh_dense_indices,
++            mesh_dense_mask=mesh_dense_mask,
++        )
+         embed = paddle.concat([grid_embed, mesh_embed], axis=1)
+         propagated = self.latent(embed)
+         x_hat = self.decoder(
+@@ -55,6 +61,7 @@ class RansSimformerNognnSdfModel(CompositeModelBase):
+             query_pos=query_pos,
+             unbatch_idx=unbatch_idx,
+             unbatch_select=unbatch_select,
++            query_keep_indices=query_keep_indices,
+         )
+         outputs["x_hat"] = x_hat
+         return outputs
+diff --git a/ppcfd/models/UPT/decoders/rans_perceiver.py b/ppcfd/models/UPT/decoders/rans_perceiver.py
+index 0052ee4..cb1b42e 100644
+--- a/ppcfd/models/UPT/decoders/rans_perceiver.py
++++ b/ppcfd/models/UPT/decoders/rans_perceiver.py
+@@ -1,9 +1,14 @@
+ import paddle
+-from kappamodules.layers import ContinuousSincosEmbed, LinearProjection
+-from kappamodules.transformer import Mlp, PerceiverBlock
++from kappamodules.layers import ContinuousSincosEmbed
++from kappamodules.layers import LinearProjection
++from kappamodules.transformer import Mlp
++from kappamodules.transformer import PerceiverBlock
+ from models.base.single_model_base import SingleModelBase
++
++
+ # from paddle_geometric.utils import unbatch
+ 
++
+ def paddle_unbatch(x, batch):
+     """
+     PaddlePaddle版本的unbatch函数
+@@ -11,22 +16,22 @@ def paddle_unbatch(x, batch):
+     """
+     if batch is None:
+         return [x]
+-    
++
+     # 获取每个样本的节点数量
+     batch_size = int(batch.max()) + 1
+     counts = paddle.bincount(batch, minlength=batch_size)
+-    
++
+     # 拆分数据
+     unbatched = []
+     start = 0
+     for count in counts:
+         count = int(count)
+         if count > 0:
+-            unbatched.append(x[start:start+count])
++            unbatched.append(x[start : start + count])
+         else:
+             unbatched.append(paddle.empty([0, x.shape[1]], dtype=x.dtype))
+         start += count
+-    
++
+     return unbatched
+ 
+ 
+@@ -38,7 +43,7 @@ class RansPerceiver(SingleModelBase):
+         init_weights="xavier_uniform",
+         init_last_proj_zero=False,
+         use_last_norm=False,
+-        **kwargs
++        **kwargs,
+     ):
+         super().__init__(**kwargs)
+         self.dim = dim
+@@ -55,14 +60,10 @@ class RansPerceiver(SingleModelBase):
+             init_weights=init_weights,
+         )
+         _, output_dim = self.output_shape
+-        self.norm = (
+-            paddle.nn.LayerNorm(dim, eps=1e-06)
+-            if use_last_norm
+-            else paddle.nn.Identity()
+-        )
++        self.norm = paddle.nn.LayerNorm(dim, eps=1e-06) if use_last_norm else paddle.nn.Identity()
+         self.pred = LinearProjection(dim, output_dim, init_weights=init_weights)
+ 
+-    def forward(self, x, query_pos, unbatch_idx, unbatch_select):
++    def forward(self, x, query_pos, unbatch_idx, unbatch_select, query_keep_indices=None):
+         x = self.proj(x)
+         query_pos_embed = self.pos_embed(query_pos)
+         query = self.query_mlp(query_pos_embed)
+@@ -70,6 +71,10 @@ class RansPerceiver(SingleModelBase):
+         x = self.norm(x)
+         x = self.pred(x)
+         x = paddle.flatten(x, start_axis=0, stop_axis=1)
+-        unbatched = paddle_unbatch(x, batch=unbatch_idx)
+-        x = paddle.concat([unbatched[i] for i in unbatch_select])
++        if query_keep_indices is not None:
++            if query_pos.shape[0] != 1:
++                x = paddle.gather(x, query_keep_indices, axis=0)
++        else:
++            unbatched = paddle_unbatch(x, batch=unbatch_idx)
++            x = paddle.concat([unbatched[i] for i in unbatch_select])
+         return x
+diff --git a/ppcfd/models/UPT/encoders/rans_perceiver.py b/ppcfd/models/UPT/encoders/rans_perceiver.py
+index ec61b11..f436ec7 100644
+--- a/ppcfd/models/UPT/encoders/rans_perceiver.py
++++ b/ppcfd/models/UPT/encoders/rans_perceiver.py
+@@ -1,11 +1,14 @@
+ import paddle
+ from kappamodules.layers import ContinuousSincosEmbed
+-from kappamodules.transformer import Mlp, PerceiverPoolingBlock
++from kappamodules.transformer import Mlp
++from kappamodules.transformer import PerceiverPoolingBlock
+ from models.base.single_model_base import SingleModelBase
+-from optimizers.param_group_modifiers.exclude_from_wd_by_name_modifier import \
+-    ExcludeFromWdByNameModifier
++from optimizers.param_group_modifiers.exclude_from_wd_by_name_modifier import ExcludeFromWdByNameModifier
++
++
+ # from paddle_geometric.utils import to_dense_batch
+ 
++
+ def paddle_to_dense_batch(x, batch, fill_value=0, max_num_nodes=None):
+     """
+     Paddle 版 to_dense_batch
+@@ -14,40 +17,41 @@ def paddle_to_dense_batch(x, batch, fill_value=0, max_num_nodes=None):
+     # 1. 计算每个 Batch 的节点数量
+     # 统计 batch 中每个索引出现的次数
+     batch_size = int(batch.max()) + 1
+-    
++
+     # 获取每个样本的节点数
+     num_nodes = paddle.bincount(batch, minlength=batch_size)
+-    
++
+     if max_num_nodes is None:
+         max_num_nodes = int(num_nodes.max())
+ 
+     # 2. 准备输出张量
+     dim = x.shape[-1]
+     out = paddle.full([batch_size, max_num_nodes, dim], fill_value, dtype=x.dtype)
+-    
++
+     # 3. 计算每个节点在所属 batch 内部的偏移索引 (模拟 PyG 的逻辑)
+     # 这步比较核心：生成每个节点在其 batch 内的 [0, 1, 2...] 索引
+     # 利用 cumsum 来计算偏移
+-    cum_nodes = paddle.concat([paddle.zeros([1], dtype='int64'), paddle.cumsum(num_nodes)[:-1]])
++    cum_nodes = paddle.concat([paddle.zeros([1], dtype="int64"), paddle.cumsum(num_nodes)[:-1]])
+     idx_in_batch = paddle.arange(len(batch)) - paddle.gather(cum_nodes, batch)
+ 
+     # 4. 填充数据
+     # 构造 scatter 的索引: [batch_id, node_id_in_batch]
+-    mask = idx_in_batch < max_num_nodes # 过滤超过 max_num_nodes 的点
++    mask = idx_in_batch < max_num_nodes  # 过滤超过 max_num_nodes 的点
+     # 如果有过滤，需要筛选 x 和对应的索引
+     safe_batch = paddle.masked_select(batch, mask)
+     safe_idx_in_batch = paddle.masked_select(idx_in_batch, mask)
+     safe_x = paddle.masked_select(x, mask.unsqueeze(-1)).reshape([-1, dim])
+-    
++
+     # 构造坐标索引进行填充
+     indices = paddle.stack([safe_batch, safe_idx_in_batch], axis=1)
+     out = paddle.scatter_nd_add(out, indices, safe_x)
+ 
+     # 5. 生成 Mask (True 表示真实存在节点的位置)
+     out_mask = paddle.arange(max_num_nodes).unsqueeze(0) < num_nodes.unsqueeze(1)
+-    
++
+     return out, out_mask
+ 
++
+ class RansPerceiver(SingleModelBase):
+     def __init__(
+         self,
+@@ -57,7 +61,7 @@ class RansPerceiver(SingleModelBase):
+         add_type_token=False,
+         init_weights="xavier_uniform",
+         init_last_proj_zero=False,
+-        **kwargs
++        **kwargs,
+     ):
+         super().__init__(**kwargs)
+         self.dim = dim
+@@ -72,17 +76,13 @@ class RansPerceiver(SingleModelBase):
+             dim=dim,
+             num_heads=num_attn_heads,
+             num_query_tokens=num_output_tokens,
+-            perceiver_kwargs=dict(
+-                init_weights=init_weights, init_last_proj_zero=init_last_proj_zero
+-            ),
++            perceiver_kwargs=dict(init_weights=init_weights, init_last_proj_zero=init_last_proj_zero),
+         )
+         if add_type_token:
+             # self.type_token = paddle.nn.Parameter(paddle.empty(size=(1, 1, dim)))
+             self.type_token = self.create_parameter(
+-            shape=[1, 1, dim],
+-            dtype='float32',
+-            default_initializer=paddle.nn.initializer.Normal(std=0.02)
+-        )
++                shape=[1, 1, dim], dtype="float32", default_initializer=paddle.nn.initializer.Normal(std=0.02)
++            )
+         else:
+             self.type_token = None
+         self.output_shape = num_output_tokens, dim
+@@ -97,13 +97,22 @@ class RansPerceiver(SingleModelBase):
+             modifiers += [ExcludeFromWdByNameModifier(name="type_token")]
+         return modifiers
+ 
+-    def forward(self, mesh_pos, batch_idx, mesh_edges=None):
++    def forward(self, mesh_pos, batch_idx, mesh_edges=None, mesh_dense_indices=None, mesh_dense_mask=None):
+         x = self.pos_embed(mesh_pos)
+-        x, mask = paddle_to_dense_batch(x, batch_idx)
+-        if paddle.all(mask):
+-            mask = None
++        if mesh_dense_indices is None:
++            x, mask = paddle_to_dense_batch(x, batch_idx)
++            mask = None if paddle.all(mask) else mask.unsqueeze(1).unsqueeze(1)
+         else:
+-            mask = mask.unsqueeze(1).unsqueeze(1)
++            if mesh_dense_indices.shape[0] == 1:
++                x = x.unsqueeze(0)
++            else:
++                x = paddle.gather(x, mesh_dense_indices.flatten(), axis=0).reshape(
++                    [mesh_dense_indices.shape[0], mesh_dense_indices.shape[1], self.dim]
++                )
++            mask = mesh_dense_mask
++            if mask is not None:
++                x = x * mask.unsqueeze(-1).cast(x.dtype)
++                mask = mask.unsqueeze(1).unsqueeze(1)
+         x = self.mlp(x)
+         x = self.block(kv=x, attn_mask=mask)
+         if self.add_type_token:
+diff --git a/source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py b/source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py
+index bfee1ed..7db81b5 100644
+--- a/source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py
++++ b/source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py
+@@ -1,10 +1,11 @@
+ import paddle
+-
+-from kappamodules.init import (init_truncnormal_zero_bias,
+-                               init_xavier_uniform_merged_linear,
+-                               init_xavier_uniform_zero_bias)
+ import paddle.nn.functional as F
+ 
++from kappamodules.init import init_truncnormal_zero_bias
++from kappamodules.init import init_xavier_uniform_merged_linear
++from kappamodules.init import init_xavier_uniform_zero_bias
++
++
+ class PerceiverAttention(paddle.nn.Layer):
+     def __init__(
+         self,
+@@ -61,17 +62,26 @@ class PerceiverAttention(paddle.nn.Layer):
+ 
+         orig_dtype = q.dtype
+         use_bfloat16 = (
+-            q.dtype == paddle.float32
+-            and paddle.is_compiled_with_cuda()
+-            and paddle.device.cuda.device_count() > 0
++            q.dtype == paddle.float32 and paddle.is_compiled_with_cuda() and paddle.device.cuda.device_count() > 0
+         )
+         if use_bfloat16:
+             # Prefer bfloat16 on CUDA for speed while keeping CPU path in float32.
+             q = q.cast(paddle.bfloat16)
+             k = k.cast(paddle.bfloat16)
+             v = v.cast(paddle.bfloat16)
+-            if attn_mask is not None:
+-                attn_mask = attn_mask.cast(paddle.bfloat16)
++
++        if attn_mask is not None:
++            # SDPA takes additive bias; bool True denotes a valid key.
++            if attn_mask.dtype == paddle.bool:
++                attn_mask = paddle.where(
++                    attn_mask,
++                    paddle.zeros_like(attn_mask, dtype=q.dtype),
++                    paddle.full_like(attn_mask, float("-inf"), dtype=q.dtype),
++                )
++            else:
++                attn_mask = attn_mask.cast(q.dtype)
++            # This FlashAttention implementation requires the actual query length.
++            attn_mask = paddle.expand(attn_mask, [q.shape[0], attn_mask.shape[1], q.shape[1], k.shape[1]])
+ 
+         x = F.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
+         if x.dtype != orig_dtype:

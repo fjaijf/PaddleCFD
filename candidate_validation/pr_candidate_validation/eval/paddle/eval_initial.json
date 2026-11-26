@@ -1,0 +1,8 @@
+{
+  "weights": "paddle_weights.npz",
+  "canonical_state_sha256": "d83ebc613f23111d7b6c024f5b071f2e61fd3b287d84762264e5f32d5d50a0a6",
+  "source_unchanged": true,
+  "backend_version": "3.0.0",
+  "precision": "default",
+  "compiler": "none"
+}

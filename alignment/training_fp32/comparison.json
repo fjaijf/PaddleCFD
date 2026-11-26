@@ -1,0 +1,55 @@
+{
+  "precision": "pure FP32, autocast disabled, TF32 disabled, CINN disabled",
+  "epochs": [
+    {
+      "epoch": 1,
+      "updates": 22,
+      "samples": 700,
+      "training_loss": {
+        "torch": 1.0088276892126382,
+        "paddle": 1.00882776323464,
+        "absolute_diff": 7.402200186135133e-08,
+        "relative_percent": 7.337427655175031e-06
+      },
+      "test_mean_sample_mse": {
+        "torch": 0.8858394695337487,
+        "paddle": 0.8858395912659862,
+        "absolute_diff": 1.2173223751243967e-07,
+        "relative_percent": 1.3742020049807897e-05
+      },
+      "max_step_loss_abs_diff": 5.960464477539062e-07
+    },
+    {
+      "epoch": 2,
+      "updates": 22,
+      "samples": 700,
+      "training_loss": {
+        "torch": 0.7359005718358925,
+        "paddle": 0.7359005472586527,
+        "absolute_diff": 2.4577239798873052e-08,
+        "relative_percent": 3.339750061283256e-06
+      },
+      "test_mean_sample_mse": {
+        "torch": 0.5427248145222033,
+        "paddle": 0.5427247189655506,
+        "absolute_diff": 9.555665270166713e-08,
+        "relative_percent": 1.7606833176734694e-05
+      },
+      "max_step_loss_abs_diff": 3.427267074584961e-07
+    }
+  ],
+  "updates": 44,
+  "initial_state_identical": true,
+  "drop_path_masks_identical": true,
+  "mask_calls": 4224,
+  "max_step_loss_abs_diff": 5.960464477539062e-07,
+  "mean_step_loss_abs_diff": 1.3464263507658522e-07,
+  "steps_above_diagnostic_1e4": 0,
+  "final_weights": {
+    "items": 267,
+    "max_absolute_diff": 2.0882127870436307e-05,
+    "global_relative_l2": 1.8624022710543875e-07
+  },
+  "source_unchanged": true,
+  "scope": "Independent alignment loop, not full project CLI. Paddle FP32 is a process-local attention control; default production source is unchanged. Two epochs do not establish final convergence. No backward numeric tolerance was specified by the acceptance screenshot."
+}

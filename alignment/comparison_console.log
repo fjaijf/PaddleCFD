@@ -1,0 +1,164 @@
+{
+  "default_forward": {
+    "torch_metric": 0.6004288950294414,
+    "paddle_metric": 0.6004329401033895,
+    "metric_absolute_diff": 4.045073948133471e-06,
+    "metric_relative_diff_percent": 0.000673697415565222,
+    "max_sample_loss_absolute_diff": 0.00035077333450317383,
+    "mean_sample_loss_absolute_diff": 6.766057519054917e-05,
+    "samples_above_loss_atol_1e4": 44,
+    "first_sample_loss_diff": -0.00010526180267333984,
+    "prediction_relative_l2": 0.000868277922909512,
+    "prediction_max_absolute_diff": 0.002181529998779297,
+    "samples": 189,
+    "forward_atol_1e4_pass": false,
+    "metric_relative_0_2_percent_pass": true
+  },
+  "fp32_control_forward": {
+    "torch_metric": 0.6004288950294414,
+    "paddle_metric": 0.6004288955024941,
+    "metric_absolute_diff": 4.730527081164837e-10,
+    "metric_relative_diff_percent": 7.878580010611813e-08,
+    "max_sample_loss_absolute_diff": 3.5762786865234375e-07,
+    "mean_sample_loss_absolute_diff": 6.323138242045408e-08,
+    "samples_above_loss_atol_1e4": 0,
+    "first_sample_loss_diff": 1.1920928955078125e-07,
+    "prediction_relative_l2": 7.615428331720916e-07,
+    "prediction_max_absolute_diff": 2.384185791015625e-06,
+    "samples": 189,
+    "forward_atol_1e4_pass": true,
+    "metric_relative_0_2_percent_pass": true
+  },
+  "default_backward_probe": {
+    "parameters": 265,
+    "global_relative_l2": 0.008523590649493517,
+    "torch_loss": 0.5021133422851562,
+    "paddle_loss": 0.5020080804824829,
+    "worst_by_absolute_diff": [
+      {
+        "name": "decoder.pred.proj.weight",
+        "max_absolute_diff": 0.0026114583015441895,
+        "relative_l2": 0.008691088025260207,
+        "ref_l2": 2.1273368006115496,
+        "diff_l2": 0.0184888713934904
+      },
+      {
+        "name": "decoder.pred.proj.bias",
+        "max_absolute_diff": 0.0012368112802505493,
+        "relative_l2": 0.009263454838634793,
+        "ref_l2": 0.1335151195526123,
+        "diff_l2": 0.0012368112802505493
+      },
+      {
+        "name": "decoder.perceiver.attn.proj.weight",
+        "max_absolute_diff": 0.00030976906418800354,
+        "relative_l2": 0.00921112251785853,
+        "ref_l2": 2.0881102099729287,
+        "diff_l2": 0.019233838974851952
+      },
+      {
+        "name": "decoder.perceiver.attn.kv.weight",
+        "max_absolute_diff": 0.00020058825612068176,
+        "relative_l2": 0.008748154652282483,
+        "ref_l2": 1.6944505559883083,
+        "diff_l2": 0.01482331551443176
+      },
+      {
+        "name": "decoder.perceiver.mlp.fc1.weight",
+        "max_absolute_diff": 0.00017472729086875916,
+        "relative_l2": 0.008798044328773808,
+        "ref_l2": 1.550983887764671,
+        "diff_l2": 0.013645624997767516
+      },
+      {
+        "name": "decoder.perceiver.mlp.fc2.weight",
+        "max_absolute_diff": 0.00014213193207979202,
+        "relative_l2": 0.008739146279727689,
+        "ref_l2": 1.3216482776622354,
+        "diff_l2": 0.011550077628840433
+      },
+      {
+        "name": "decoder.query_mlp.fc2.weight",
+        "max_absolute_diff": 0.00014084111899137497,
+        "relative_l2": 0.006214386321267221,
+        "ref_l2": 0.9052870230172443,
+        "diff_l2": 0.005625803292659087
+      },
+      {
+        "name": "decoder.query_mlp.fc2.bias",
+        "max_absolute_diff": 0.0001323716714978218,
+        "relative_l2": 0.00886093913913981,
+        "ref_l2": 0.11814117129149045,
+        "diff_l2": 0.0010468417286405884
+      },
+      {
+        "name": "decoder.perceiver.attn.proj.bias",
+        "max_absolute_diff": 0.00012781750410795212,
+        "relative_l2": 0.008724218736582807,
+        "ref_l2": 0.11798594608847908,
+        "diff_l2": 0.0010293352015185583
+      },
+      {
+        "name": "decoder.proj.proj.weight",
+        "max_absolute_diff": 0.00011910684406757355,
+        "relative_l2": 0.008892061157001254,
+        "ref_l2": 1.1758445211775648,
+        "diff_l2": 0.010455681393435763
+      }
+    ]
+  },
+  "bf16_training": {
+    "completed_epochs_torch": 2,
+    "completed_epochs_paddle": 2,
+    "updates_compared": 44,
+    "initial_weights_identical": true,
+    "drop_path_masks_identical": true,
+    "mask_calls_torch": 2112,
+    "mask_calls_paddle": 2112,
+    "max_update_loss_absolute_diff": 0.0005756616592407227,
+    "mean_update_loss_absolute_diff": 0.00022384098597935412,
+    "updates_above_diagnostic_atol_1e4": 32,
+    "diagnostic_atol_1e4_pass": false,
+    "note": "Screenshot gives no numeric backward-loss tolerance; 1e-4 here is a conservative diagnostic, not an agreed acceptance tolerance.",
+    "epoch_means": [
+      {
+        "epoch": 1,
+        "torch_loss": 1.0037644886738295,
+        "paddle_loss": 1.003636516340367,
+        "absolute_diff": 0.00012797233346240056,
+        "relative_diff_percent": 0.012749238980502842
+      },
+      {
+        "epoch": 2,
+        "torch_loss": 0.7291168922727759,
+        "paddle_loss": 0.7289578063147409,
+        "absolute_diff": 0.00015908595803493242,
+        "relative_diff_percent": 0.021818992224831302
+      }
+    ],
+    "epoch_metrics": [
+      {
+        "epoch": 1,
+        "torch_metric": 0.8704909221835868,
+        "paddle_metric": 0.8700716686311853,
+        "absolute_diff": 0.0004192535524014662,
+        "relative_diff_percent": 0.04816288621939391,
+        "relative_0_2_percent_pass": true
+      },
+      {
+        "epoch": 2,
+        "torch_metric": 0.5694205753071598,
+        "paddle_metric": 0.5695263595177383,
+        "absolute_diff": 0.00010578421057849674,
+        "relative_diff_percent": 0.018577518123819026,
+        "relative_0_2_percent_pass": true
+      }
+    ]
+  },
+  "requirements_interpretation": {
+    "forward": "Conservative |loss_paddle-loss_torch| <=1e-4 on all 189 test samples",
+    "metric": "Report absolute metric difference and relative difference; 0.2% relative provisional threshold",
+    "training": "Two full passes over all 700 training samples, 44 updates; same initialization, optimizer settings, sample order and DropPath draws; native BF16 autocast; independent harness, not the original trainer CLI",
+    "final_convergence": "Two epochs do not establish final converged accuracy; no claim of full reproduction acceptance"
+  }
+}

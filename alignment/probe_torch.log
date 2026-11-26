@@ -1,0 +1,1 @@
+{'loss': 0.5021133422851562, 'finite': True, 'precision': 'default FP32', 'torch': '2.0.0+cu117', 'count': 3586}

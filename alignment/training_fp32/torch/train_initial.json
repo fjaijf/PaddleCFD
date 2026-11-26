@@ -1,0 +1,8 @@
+{
+  "weights": "random_weights.npz",
+  "canonical_state_sha256": "ed67e442dc3ea02f72dae2b41eda1d38297627604b49ac69acd662f4ecd52c0f",
+  "source_unchanged": true,
+  "backend_version": "2.0.0+cu117",
+  "precision": "default",
+  "compiler": "none"
+}

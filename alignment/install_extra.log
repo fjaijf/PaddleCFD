@@ -1,0 +1,13 @@
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Collecting typing_extensions>=4.8
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Collecting xxhash
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/c3/8a/65867577ac7fdb75573012fbe2f031d3ca1aacc7f41b05aa81b77a65a0bb/xxhash-4.1.0-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (459 kB)
+Installing collected packages: xxhash, typing-extensions
+  Attempting uninstall: typing-extensions
+    Found existing installation: typing-extensions 3.10.0.2
+    Not uninstalling typing-extensions at /home/vipuser/anaconda3/lib/python3.9/site-packages, outside environment /root/baidu_98_CFD/PaddleCFD/output/UPT/torch_alignment/20261126/torch_env
+    Can't uninstall 'typing-extensions'. No files were found to uninstall.
+Successfully installed typing-extensions-4.16.0 xxhash-4.1.0
+WARNING: You are using pip version 21.2.3; however, version 26.0.1 is available.
+You should consider upgrading via the '/root/baidu_98_CFD/PaddleCFD/output/UPT/torch_alignment/20261126/torch_env/bin/python -m pip install --upgrade pip' command.

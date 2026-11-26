@@ -1,0 +1,15 @@
+{
+  "archive_sha256": "c78498e6c4a9e0515e7cd7e1ab48083909190702a4748473f4d4f5a942a0fd48",
+  "archive_bytes": 20046843,
+  "manifest_files": 40,
+  "crc_ok": true,
+  "sha256_all_ok": true,
+  "raw_training_loss_csv_crosscheck": true,
+  "epochs": 2,
+  "updates": 44,
+  "samples_per_epoch": 700,
+  "test_samples_per_epoch": 189,
+  "initial_state_identical": true,
+  "drop_path_masks_identical": true,
+  "source_unchanged": true
+}

@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "synthetic_padding": false,
+      "samples": [
+        0
+      ],
+      "max_abs_diff": 0.0,
+      "output_shape": [
+        3586,
+        1
+      ],
+      "has_padding": false
+    },
+    {
+      "synthetic_padding": false,
+      "samples": [
+        0,
+        1,
+        2
+      ],
+      "max_abs_diff": 0.0,
+      "output_shape": [
+        10758,
+        1
+      ],
+      "has_padding": false
+    },
+    {
+      "gradient_parameter": "grid_encoder.type_token",
+      "max_abs_diff": 2.3628672352060676e-09
+    },
+    {
+      "gradient_parameter": "mesh_encoder.mlp.fc1.weight",
+      "max_abs_diff": 6.984919309616089e-09
+    },
+    {
+      "gradient_parameter": "latent.input_proj.proj.weight",
+      "max_abs_diff": 3.934837877750397e-08
+    },
+    {
+      "gradient_parameter": "decoder.pred.proj.bias",
+      "max_abs_diff": 0.0
+    },
+    {
+      "synthetic_padding": false,
+      "samples": [
+        0,
+        0
+      ],
+      "max_abs_diff": 0.0,
+      "output_shape": [
+        7172,
+        1
+      ],
+      "has_padding": false
+    },
+    {
+      "synthetic_padding": true,
+      "samples": [
+        0,
+        1,
+        2
+      ],
+      "max_abs_diff": 0.0,
+      "output_shape": [
+        10707,
+        1
+      ],
+      "has_padding": true
+    },
+    {
+      "gradient_parameter": "grid_encoder.type_token",
+      "max_abs_diff": 2.3283064365386963e-09
+    },
+    {
+      "gradient_parameter": "mesh_encoder.mlp.fc1.weight",
+      "max_abs_diff": 6.788468454033136e-09
+    },
+    {
+      "gradient_parameter": "latent.input_proj.proj.weight",
+      "max_abs_diff": 3.702007234096527e-08
+    },
+    {
+      "gradient_parameter": "decoder.pred.proj.bias",
+      "max_abs_diff": 0.0
+    }
+  ]
+}

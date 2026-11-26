@@ -1,0 +1,76 @@
+{
+  "source_hashes": [
+    {
+      "path": "examples/UPT/datasets/collators/rans_simformer_nognn_collator.py",
+      "sha256": "6e04ee5309f9c4638b7c81eee9a8ae11957086cabed94257a9b6ef27040f0079"
+    },
+    {
+      "path": "ppcfd/models/UPT/encoders/rans_perceiver.py",
+      "sha256": "f4449a5e1b7a017e3c9f3f1a7371f0b5529e9eb3e4c4f95bff330738fa74ff52"
+    },
+    {
+      "path": "ppcfd/models/UPT/decoders/rans_perceiver.py",
+      "sha256": "2177b90bcec6fe1267d07d4d0101e595cea04b45432b06e96ef4751131a3012d"
+    },
+    {
+      "path": "ppcfd/models/UPT/composite/rans_simformer_nognn_sdf_model.py",
+      "sha256": "8d7ce5f3aa1674a53dbd62f69a4d2bbaed344b64ec15d83a8a94db64cf08a49c"
+    },
+    {
+      "path": "examples/UPT/trainers/rans_simformer_nognn_sdf_trainer.py",
+      "sha256": "94295f5be0636bdc47cfa4125d4a2efc452a8247fd4901cdb0873750558fbf12"
+    },
+    {
+      "path": "examples/UPT/eval.py",
+      "sha256": "2a2c82922a9ffdb75261850892b886c7a9f4fc3844733f7494f42cb1483af7ab"
+    },
+    {
+      "path": "source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py",
+      "sha256": "e57eb2d918b8fcf96f9adae6fd3e77b7671f58053770baa83d090d91a38a4896"
+    },
+    {
+      "path": "source/UPT/KappaModules/kappamodules/attention/dot_product_attention.py",
+      "sha256": "c429be0fa5106e46cd789607b824eb4d280c53d4296a694ce6e51e474148f4dc"
+    },
+    {
+      "path": "source/UPT/KappaModules/kappamodules/layers/drop_path.py",
+      "sha256": "d683ee94dbbff31c4e9a2423ae681f99162bb6622eae20279c236f2690f5e4e7"
+    },
+    {
+      "path": "source/UPT/KappaModules/kappamodules/transformer/prenorm_block.py",
+      "sha256": "9f97e4c1baa93acb15d72e6ca7d5e5da629a27c3b6f07ac3a3c4293bf66e66ee"
+    }
+  ],
+  "upstream_repo": "https://github.com/ml-jku/UPT",
+  "upstream_zip_sha256": "ea3d1d07a43e1c9d8ae6a64a7ed185ec075ac2e22beb752c88890b28e6370d9e",
+  "upstream_commit_from_archive_comment": "f148ef187973ef4958e8a5324c6692dd2582ad97",
+  "checkpoint": [
+    {
+      "path": "/root/baidu_98_CFD/PaddleCFD/output/UPT/stage1/woo6a86d/checkpoints/rans_simformer_nognn_sdf_model.grid_encoder cp=best_model.loss.test.total model.th",
+      "size": 228776141,
+      "sha256": "f73be44813b79034581ec1248860201982fea2d4cfbef3497a5d95ec63385d44"
+    },
+    {
+      "path": "/root/baidu_98_CFD/PaddleCFD/output/UPT/stage1/woo6a86d/checkpoints/rans_simformer_nognn_sdf_model.decoder cp=best_model.loss.test.total model.th",
+      "size": 35450881,
+      "sha256": "3e2b5be821980d0fcaa2e713b8876dec5878d5d43a30e15cdb98bbf905054327"
+    },
+    {
+      "path": "/root/baidu_98_CFD/PaddleCFD/output/UPT/stage1/woo6a86d/checkpoints/rans_simformer_nognn_sdf_model.mesh_encoder cp=best_model.loss.test.total model.th",
+      "size": 50399194,
+      "sha256": "2fec55ec2a75e007f7af9ea76d8e879fc1c97ff74c01c23abf5bf29b70b48067"
+    },
+    {
+      "path": "/root/baidu_98_CFD/PaddleCFD/output/UPT/stage1/woo6a86d/checkpoints/rans_simformer_nognn_sdf_model.latent cp=best_model.loss.test.total model.th",
+      "size": 342593572,
+      "sha256": "ad809fa25b55acdb463c43567f408500584216f38683fd6cdb208ad1f2f1012e"
+    }
+  ],
+  "weights_origin": "Existing Paddle training checkpoint woo6a86d converted exactly into original PyTorch architecture. No independent original-PyTorch trained checkpoint was found; this tests identical weights across runtimes, not separately converged models.",
+  "data": "889 preprocessed ShapeNetCar samples, 700 train and 189 test, shared canonical inputs",
+  "harness": "Independent alignment runner; two complete epochs at effective batch32, native AdamW with bias/norm/query/type-token decay exclusions, identical warmup50epochs and shuffled order; BF16 configured as in existing trainer; DropPath draws synchronized only in memory",
+  "no_cinn": true,
+  "model_source_edits": false,
+  "python": "3.10.22 (main, Oct 29 2026, 20:33:25) [GCC 14.3.0]",
+  "platform": "Linux-5.4.0-164-generic-x86_64-with-glibc2.31"
+}

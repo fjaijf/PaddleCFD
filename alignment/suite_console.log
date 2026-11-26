@@ -1,0 +1,16 @@
+START init
+FINISHED {'task': 'init', 'exit_code': 0, 'seconds': 11.819175243377686}
+START forward_torch
+FINISHED {'task': 'forward_torch', 'exit_code': 0, 'seconds': 35.49366998672485}
+START forward_paddle
+FINISHED {'task': 'forward_paddle', 'exit_code': 0, 'seconds': 31.53514814376831}
+START grad_torch
+FINISHED {'task': 'grad_torch', 'exit_code': 0, 'seconds': 18.57522749900818}
+START grad_paddle
+FINISHED {'task': 'grad_paddle', 'exit_code': 0, 'seconds': 16.706875562667847}
+START fp32_control_paddle
+FINISHED {'task': 'fp32_control_paddle', 'exit_code': 0, 'seconds': 26.081705570220947}
+START train_torch
+FINISHED {'task': 'train_torch', 'exit_code': 0, 'seconds': 88.92047452926636}
+START train_paddle
+FINISHED {'task': 'train_paddle', 'exit_code': 1, 'seconds': 10.518309831619263}

@@ -1,0 +1,66 @@
+/home/vipuser/anaconda3/envs/paddlecfd/lib/python3.10/site-packages/paddle/utils/cpp_extension/extension_utils.py:711: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+W1126 08:46:23.915835 83405 gpu_resources.cc:119] Please NOTE: device: 0, GPU Compute Capability: 8.0, Driver API Version: 12.0, Runtime API Version: 11.8
+W1126 08:46:23.916846 83405 gpu_resources.cc:164] device: 0, cuDNN Version: 8.9.
+W1126 08:46:29.311652 83405 gpu_resources.cc:306] WARNING: device: 0. The installed Paddle is compiled with CUDNN 8.9, but CUDNN version in your machine is 8.9, which may cause serious incompatible bug. Please recompile or reinstall Paddle with compatible CUDNN version.
+TRAIN {"epoch": 1, "step": 1, "samples": 32, "lr": 4.541326067211626e-07, "loss": 1.1728416085243225, "elapsed_seconds": 7.829005002975464}
+TRAIN {"epoch": 1, "step": 2, "samples": 32, "lr": 9.082652134423252e-07, "loss": 1.139431357383728, "elapsed_seconds": 11.373465776443481}
+TRAIN {"epoch": 1, "step": 3, "samples": 32, "lr": 1.3623978201634877e-06, "loss": 1.0527324080467224, "elapsed_seconds": 14.914060354232788}
+TRAIN {"epoch": 1, "step": 4, "samples": 32, "lr": 1.8165304268846505e-06, "loss": 0.9925918579101562, "elapsed_seconds": 18.452054738998413}
+TRAIN {"epoch": 1, "step": 5, "samples": 32, "lr": 2.270663033605813e-06, "loss": 1.0715328454971313, "elapsed_seconds": 21.997976779937744}
+TRAIN {"epoch": 1, "step": 6, "samples": 32, "lr": 2.7247956403269755e-06, "loss": 1.0503134727478027, "elapsed_seconds": 25.54085636138916}
+TRAIN {"epoch": 1, "step": 7, "samples": 32, "lr": 3.178928247048138e-06, "loss": 1.102726697921753, "elapsed_seconds": 29.07804775238037}
+TRAIN {"epoch": 1, "step": 8, "samples": 32, "lr": 3.633060853769301e-06, "loss": 1.0807929039001465, "elapsed_seconds": 32.62248349189758}
+TRAIN {"epoch": 1, "step": 9, "samples": 32, "lr": 4.0871934604904634e-06, "loss": 1.0284345149993896, "elapsed_seconds": 36.18121552467346}
+TRAIN {"epoch": 1, "step": 10, "samples": 32, "lr": 4.541326067211626e-06, "loss": 0.9901295900344849, "elapsed_seconds": 39.723554849624634}
+TRAIN {"epoch": 1, "step": 11, "samples": 32, "lr": 4.9954586739327884e-06, "loss": 0.9218728840351105, "elapsed_seconds": 43.28080177307129}
+TRAIN {"epoch": 1, "step": 12, "samples": 32, "lr": 5.449591280653951e-06, "loss": 1.0706409811973572, "elapsed_seconds": 46.82467603683472}
+TRAIN {"epoch": 1, "step": 13, "samples": 32, "lr": 5.903723887375114e-06, "loss": 0.9694787859916687, "elapsed_seconds": 50.51937413215637}
+TRAIN {"epoch": 1, "step": 14, "samples": 32, "lr": 6.357856494096276e-06, "loss": 0.9737349152565002, "elapsed_seconds": 54.04759407043457}
+TRAIN {"epoch": 1, "step": 15, "samples": 32, "lr": 6.8119891008174385e-06, "loss": 1.0271708369255066, "elapsed_seconds": 57.58217453956604}
+TRAIN {"epoch": 1, "step": 16, "samples": 32, "lr": 7.266121707538602e-06, "loss": 0.948657214641571, "elapsed_seconds": 61.110495805740356}
+TRAIN {"epoch": 1, "step": 17, "samples": 32, "lr": 7.720254314259764e-06, "loss": 0.9191284775733948, "elapsed_seconds": 64.66623997688293}
+TRAIN {"epoch": 1, "step": 18, "samples": 32, "lr": 8.174386920980927e-06, "loss": 0.9159540235996246, "elapsed_seconds": 68.21407675743103}
+TRAIN {"epoch": 1, "step": 19, "samples": 32, "lr": 8.62851952770209e-06, "loss": 0.9200586676597595, "elapsed_seconds": 71.75413513183594}
+TRAIN {"epoch": 1, "step": 20, "samples": 32, "lr": 9.082652134423252e-06, "loss": 0.919763445854187, "elapsed_seconds": 75.29744172096252}
+TRAIN {"epoch": 1, "step": 21, "samples": 32, "lr": 9.536784741144414e-06, "loss": 0.9279671013355255, "elapsed_seconds": 78.82977414131165}
+TRAIN {"epoch": 1, "step": 22, "samples": 28, "lr": 9.990917347865577e-06, "loss": 0.8840487684522356, "elapsed_seconds": 81.92560625076294}
+EVAL epoch1_eval 0 0.8290109634399414
+EVAL epoch1_eval 30 1.1201629638671875
+EVAL epoch1_eval 60 0.856267511844635
+EVAL epoch1_eval 90 0.9417783617973328
+EVAL epoch1_eval 120 0.8490628600120544
+EVAL epoch1_eval 150 0.9840981960296631
+EVAL epoch1_eval 180 0.8521258234977722
+EVAL_COMPLETE epoch1_eval 0.8700716686311853
+TRAIN {"epoch": 2, "step": 23, "samples": 32, "lr": 1.044504995458674e-05, "loss": 0.9080519676208496, "elapsed_seconds": 96.36920881271362}
+TRAIN {"epoch": 2, "step": 24, "samples": 32, "lr": 1.0899182561307902e-05, "loss": 0.859135627746582, "elapsed_seconds": 99.89066767692566}
+TRAIN {"epoch": 2, "step": 25, "samples": 32, "lr": 1.1353315168029064e-05, "loss": 0.9389429688453674, "elapsed_seconds": 103.4131760597229}
+TRAIN {"epoch": 2, "step": 26, "samples": 32, "lr": 1.1807447774750229e-05, "loss": 0.8733917474746704, "elapsed_seconds": 106.93639874458313}
+TRAIN {"epoch": 2, "step": 27, "samples": 32, "lr": 1.226158038147139e-05, "loss": 0.842910885810852, "elapsed_seconds": 110.45975375175476}
+TRAIN {"epoch": 2, "step": 28, "samples": 32, "lr": 1.2715712988192552e-05, "loss": 0.8182147443294525, "elapsed_seconds": 113.98717784881592}
+TRAIN {"epoch": 2, "step": 29, "samples": 32, "lr": 1.3169845594913716e-05, "loss": 0.8140738308429718, "elapsed_seconds": 117.53991508483887}
+TRAIN {"epoch": 2, "step": 30, "samples": 32, "lr": 1.3623978201634877e-05, "loss": 0.7215873301029205, "elapsed_seconds": 121.0850465297699}
+TRAIN {"epoch": 2, "step": 31, "samples": 32, "lr": 1.407811080835604e-05, "loss": 0.7891778945922852, "elapsed_seconds": 124.63734459877014}
+TRAIN {"epoch": 2, "step": 32, "samples": 32, "lr": 1.4532243415077204e-05, "loss": 0.7627222537994385, "elapsed_seconds": 128.20167422294617}
+TRAIN {"epoch": 2, "step": 33, "samples": 32, "lr": 1.4986376021798366e-05, "loss": 0.7022539973258972, "elapsed_seconds": 131.7656421661377}
+TRAIN {"epoch": 2, "step": 34, "samples": 32, "lr": 1.544050862851953e-05, "loss": 0.6956371665000916, "elapsed_seconds": 135.31438565254211}
+TRAIN {"epoch": 2, "step": 35, "samples": 32, "lr": 1.589464123524069e-05, "loss": 0.6822419166564941, "elapsed_seconds": 138.8621780872345}
+TRAIN {"epoch": 2, "step": 36, "samples": 32, "lr": 1.6348773841961854e-05, "loss": 0.7000489830970764, "elapsed_seconds": 142.39045238494873}
+TRAIN {"epoch": 2, "step": 37, "samples": 32, "lr": 1.6802906448683016e-05, "loss": 0.6295588314533234, "elapsed_seconds": 145.9431347846985}
+TRAIN {"epoch": 2, "step": 38, "samples": 32, "lr": 1.725703905540418e-05, "loss": 0.6294520795345306, "elapsed_seconds": 149.50306677818298}
+TRAIN {"epoch": 2, "step": 39, "samples": 32, "lr": 1.771117166212534e-05, "loss": 0.6320444643497467, "elapsed_seconds": 153.06570053100586}
+TRAIN {"epoch": 2, "step": 40, "samples": 32, "lr": 1.8165304268846504e-05, "loss": 0.6700244247913361, "elapsed_seconds": 156.62184190750122}
+TRAIN {"epoch": 2, "step": 41, "samples": 32, "lr": 1.8619436875567666e-05, "loss": 0.6172808706760406, "elapsed_seconds": 160.16991758346558}
+TRAIN {"epoch": 2, "step": 42, "samples": 32, "lr": 1.907356948228883e-05, "loss": 0.667812168598175, "elapsed_seconds": 163.74015760421753}
+TRAIN {"epoch": 2, "step": 43, "samples": 32, "lr": 1.952770208900999e-05, "loss": 0.5720264911651611, "elapsed_seconds": 167.30861639976501}
+TRAIN {"epoch": 2, "step": 44, "samples": 28, "lr": 1.9981834695731154e-05, "loss": 0.510481093611036, "elapsed_seconds": 170.43816804885864}
+EVAL epoch2_eval 0 0.5018109083175659
+EVAL epoch2_eval 30 0.8178632259368896
+EVAL epoch2_eval 60 0.41805964708328247
+EVAL epoch2_eval 90 0.48168620467185974
+EVAL epoch2_eval 120 0.5415301322937012
+EVAL epoch2_eval 150 0.965148389339447
+EVAL epoch2_eval 180 0.34027135372161865
+EVAL_COMPLETE epoch2_eval 0.5695263595177383
+TRAINING_COMPLETE paddle

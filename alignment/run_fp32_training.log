@@ -1,0 +1,4 @@
+START paddle
+FINISHED {'backend': 'paddle', 'exit_code': 0, 'seconds': 328.8588981628418}
+START torch
+FINISHED {'backend': 'torch', 'exit_code': 0, 'seconds': 339.1869640350342}

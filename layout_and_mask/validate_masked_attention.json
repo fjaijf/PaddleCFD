@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "masked_batch_vs_unpadded_max_abs_diff": 1.636473461985588e-05,
+  "dynamic_vs_cinn_max_abs_diff": 0.0,
+  "rtol": 0.002,
+  "atol": 0.0002
+}

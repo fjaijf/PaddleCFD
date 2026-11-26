@@ -1,0 +1,10 @@
+START train_paddle_retry
+FINISHED {'task': 'train_paddle_retry', 'exit_code': 0, 'seconds': 195.62100291252136}
+START grad_fp32_control
+FINISHED {'task': 'grad_fp32_control', 'exit_code': 0, 'seconds': 19.192264080047607}
+START legacy_forward
+FINISHED {'task': 'legacy_forward', 'exit_code': 0, 'seconds': 27.611701726913452}
+START legacy_batch16_grad
+FINISHED {'task': 'legacy_batch16_grad', 'exit_code': 0, 'seconds': 19.061546802520752}
+START optimized_batch16_grad
+FINISHED {'task': 'optimized_batch16_grad', 'exit_code': 0, 'seconds': 14.786800384521484}
