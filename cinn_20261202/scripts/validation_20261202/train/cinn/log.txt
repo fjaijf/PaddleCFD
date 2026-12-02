@@ -1,0 +1,391 @@
+12-02 11:56:51 I log file: ../../output/UPT/stage1/5tquyue7/log.txt
+12-02 11:56:51 W wandb_config is defined via yaml but mode is disabled -> wandb_config is not used
+12-02 11:56:51 I ------------------
+12-02 11:56:51 I initializing wandb (mode=disabled)
+12-02 11:56:51 I ------------------
+12-02 11:56:51 I stage_id: 5tquyue7
+12-02 11:56:51 I python train_entry.py --accelerator gpu --devices 0 --wandb_mode disabled --cuda_profiling --compiler cinn --name upt_cinn_test_cinn --hp /root/baidu_98_CFD/UPT_cinn_submission_20261202/output/UPT/upload_validation/train/train.yaml
+12-02 11:56:51 I ------------------
+12-02 11:56:51 I VERSION CHECK
+12-02 11:56:51 I executable: /home/vipuser/anaconda3/envs/paddlecfd/bin/python
+12-02 11:56:51 I python version: 3.10.22
+12-02 11:56:51 I paddle version: 3.0.0
+12-02 11:56:51 I ------------------
+12-02 11:56:51 I SYSTEM INFO
+12-02 11:56:51 I host name: ubuntuserver
+12-02 11:56:51 I OS: Linux-5.4.0-164-generic-x86_64-with-glibc2.31
+12-02 11:56:51 I OS version: #181-Ubuntu SMP Fri Sep 1 13:41:22 UTC 2023
+12-02 11:56:51 I CUDA version: 12.0
+12-02 11:56:51 W could not retrieve current git commit hash from ./.git/FETCH_HEAD
+12-02 11:56:51 I initialized process rank=0 local_rank=0 pid=13101 hostname=ubuntuserver
+12-02 11:56:51 I total_cpu_count: 16
+12-02 11:56:51 I ------------------
+12-02 11:56:51 I STATIC CONFIG
+12-02 11:56:51 I account_name: <ACCOUNT_NAME>
+12-02 11:56:51 I output_path: ../../output/UPT
+12-02 11:56:51 I ------------------
+12-02 11:56:51 I CLI ARGS
+12-02 11:56:51 I hp: /root/baidu_98_CFD/UPT_cinn_submission_20261202/output/UPT/upload_validation/train/train.yaml
+12-02 11:56:51 I accelerator: gpu
+12-02 11:56:51 I devices: 0
+12-02 11:56:51 I wandb_mode: disabled
+12-02 11:56:51 I cuda_profiling: True
+12-02 11:56:51 I compiler: cinn
+12-02 11:56:51 I testrun: False
+12-02 11:56:51 I minmodelrun: False
+12-02 11:56:51 I mindatarun: False
+12-02 11:56:51 I mindurationrun: False
+12-02 11:56:51 I name: upt_cinn_test_cinn
+12-02 11:56:51 I datasets_were_preloaded: False
+12-02 11:56:51 I ------------------
+12-02 11:56:51 I DIST CONFIG
+12-02 11:56:51 I rank: 0
+12-02 11:56:51 I local_rank: 0
+12-02 11:56:51 I world_size: 1
+12-02 11:56:51 I nodes: 1
+12-02 11:56:51 I backend: None
+12-02 11:56:51 I ------------------
+name: upt-full-graph-cinn-benchmark
+stage_name: stage1
+vars:
+  lr: 0.0005
+  batch_size: 32
+  max_batch_size: 16
+  epochs: 50
+  grid_resolution: 32
+  optim:
+    kind: adamw
+    lr: 0.0005
+    weight_decay: 0.05
+    schedule:
+    - schedule:
+        kind: linear_increasing_schedule
+        exclude_first: true
+        exclude_last: true
+      end_epoch: 50
+    - schedule:
+        kind: cosine_decreasing_schedule
+        exclude_last: true
+        end_value: 1.0e-06
+datasets:
+  train:
+    kind: shapenet_car
+    split: train
+    grid_resolution: 32
+    concat_pos_to_sdf: true
+    collators:
+    - kind: rans_simformer_nognn_collator
+  test:
+    kind: shapenet_car
+    split: test
+    grid_resolution: 32
+    concat_pos_to_sdf: true
+    collators:
+    - kind: rans_simformer_nognn_collator
+model:
+  kind: rans_simformer_nognn_sdf_model
+  grid_encoder:
+    kind: encoders.rans_grid_convnext
+    patch_size: 2
+    kernel_size: 3
+    depthwise: false
+    global_response_norm: true
+    depths:
+    - 2
+    - 2
+    - 2
+    dims:
+    - 192
+    - 384
+    - 768
+    upsample_size: 64
+    upsample_mode: nearest
+    optim:
+      kind: adamw
+      lr: 0.0005
+      weight_decay: 0.05
+      schedule:
+      - schedule:
+          kind: linear_increasing_schedule
+          exclude_first: true
+          exclude_last: true
+        end_epoch: 50
+      - schedule:
+          kind: cosine_decreasing_schedule
+          exclude_last: true
+          end_value: 1.0e-06
+  mesh_encoder:
+    kind: encoders.rans_perceiver
+    num_output_tokens: 1024
+    add_type_token: true
+    init_weights: truncnormal
+    kwargs:
+      dim: 768
+      num_attn_heads: 12
+    optim:
+      kind: adamw
+      lr: 0.0005
+      weight_decay: 0.05
+      schedule:
+      - schedule:
+          kind: linear_increasing_schedule
+          exclude_first: true
+          exclude_last: true
+        end_epoch: 50
+      - schedule:
+          kind: cosine_decreasing_schedule
+          exclude_last: true
+          end_value: 1.0e-06
+  latent:
+    kind: latent.transformer_model
+    init_weights: truncnormal
+    drop_path_rate: 0.2
+    drop_path_decay: false
+    kwargs:
+      dim: 768
+      num_attn_heads: 12
+      depth: 12
+    optim:
+      kind: adamw
+      lr: 0.0005
+      weight_decay: 0.05
+      schedule:
+      - schedule:
+          kind: linear_increasing_schedule
+          exclude_first: true
+          exclude_last: true
+        end_epoch: 50
+      - schedule:
+          kind: cosine_decreasing_schedule
+          exclude_last: true
+          end_value: 1.0e-06
+  decoder:
+    kind: decoders.rans_perceiver
+    init_weights: truncnormal
+    kwargs:
+      dim: 768
+      num_attn_heads: 12
+    optim:
+      kind: adamw
+      lr: 0.0005
+      weight_decay: 0.05
+      schedule:
+      - schedule:
+          kind: linear_increasing_schedule
+          exclude_first: true
+          exclude_last: true
+        end_epoch: 50
+      - schedule:
+          kind: cosine_decreasing_schedule
+          exclude_last: true
+          end_value: 1.0e-06
+trainer:
+  kind: rans_simformer_nognn_sdf_trainer
+  precision: bfloat16
+  backup_precision: float16
+  effective_batch_size: 32
+  max_batch_size: 16
+  loss_function:
+    kind: elementwise_loss
+    loss_function:
+      kind: mse_loss
+  log_every_n_epochs: null
+  callbacks:
+  - kind: offline_loss_callback
+    every_n_epochs: 1
+    dataset_key: test
+  log_every_n_updates: 1
+  max_epochs: 50
+  stop_at_update: 3
+  compiler: cinn
+12-02 11:56:51 I copied unresolved hp to ../../output/UPT/stage1/5tquyue7/hp_unresolved.yaml
+12-02 11:56:51 I dumped resolved hp to ../../output/UPT/stage1/5tquyue7/hp_resolved.yaml
+12-02 11:56:51 I ------------------
+12-02 11:56:51 I training stage 'stage1'
+12-02 11:56:51 I set seed to 0
+12-02 11:56:51 I ------------------
+12-02 11:56:51 I initializing datasets
+12-02 11:56:51 I initializing train
+12-02 11:56:53 I data_source (global): '../../preprocessed'
+12-02 11:56:53 I initializing test
+12-02 11:56:53 I data_source (global): '../../preprocessed'
+12-02 11:56:53 I ------------------
+12-02 11:56:53 I initializing trainer
+12-02 11:56:53 I using precision: paddle.bfloat16 (desired=bfloat16 backup=float16)
+12-02 11:56:53 I main_sampler: RandomSampler(num_repeats=1)
+12-02 11:56:53 I ------------------
+12-02 11:56:53 I creating model
+12-02 11:56:53 I model has no initializers -> not loading a checkpoint or an optimizer state
+12-02 11:56:53 I model has no initializers -> not loading a checkpoint or an optimizer state
+12-02 11:56:53 I model has no initializers -> not loading a checkpoint or an optimizer state
+12-02 11:56:53 I model has no initializers -> not loading a checkpoint or an optimizer state
+12-02 11:56:53 I model has no initializers -> not loading a checkpoint or an optimizer state
+12-02 11:56:53 I rans_grid_convnext applying model specific initialization
+12-02 11:56:53 I rans_perceiver applying model specific initialization
+12-02 11:56:53 I transformer_model applying model specific initialization
+12-02 11:56:53 I rans_perceiver applying model specific initialization
+12-02 11:56:53 I applying model specific initialization
+12-02 11:56:53 I rans_grid_convnext initialize optimizer
+12-02 11:56:53 I base lr: 5e-4
+12-02 11:56:53 I scaled lr: 6.25e-5
+12-02 11:56:53 I lr_scaler=LinearLrScaler(divisor=256)
+12-02 11:56:53 I lr_scale_factor=32
+12-02 11:56:53 I using 2 param groups:
+12-02 11:56:53 I weight_decay=0.0 len(params)=52
+12-02 11:56:53 I len(params)=21
+12-02 11:56:53 I rans_perceiver initialize optimizer
+12-02 11:56:53 I base lr: 5e-4
+12-02 11:56:53 I scaled lr: 6.25e-5
+12-02 11:56:53 I lr_scaler=LinearLrScaler(divisor=256)
+12-02 11:56:53 I lr_scale_factor=32
+12-02 11:56:53 I using 2 param groups:
+12-02 11:56:53 I weight_decay=0.0 len(params)=15
+12-02 11:56:53 I len(params)=7
+12-02 11:56:53 I transformer_model initialize optimizer
+12-02 11:56:53 I base lr: 5e-4
+12-02 11:56:53 I scaled lr: 6.25e-5
+12-02 11:56:53 I lr_scaler=LinearLrScaler(divisor=256)
+12-02 11:56:53 I lr_scale_factor=32
+12-02 11:56:53 I using 2 param groups:
+12-02 11:56:53 I len(params)=49
+12-02 11:56:53 I weight_decay=0.0 len(params)=97
+12-02 11:56:53 I rans_perceiver initialize optimizer
+12-02 11:56:53 I base lr: 5e-4
+12-02 11:56:53 I scaled lr: 6.25e-5
+12-02 11:56:53 I lr_scaler=LinearLrScaler(divisor=256)
+12-02 11:56:53 I lr_scale_factor=32
+12-02 11:56:53 I using 2 param groups:
+12-02 11:56:53 I len(params)=9
+12-02 11:56:53 I weight_decay=0.0 len(params)=15
+12-02 11:56:53 I added default EtaCallback(every_n_updates=1)
+12-02 11:56:53 I added default DatasetStatsCallback
+12-02 11:56:53 I added default ParamCountCallback
+12-02 11:56:53 I added default CopyPreviousConfigCallback
+12-02 11:56:53 I added default CopyPreviousSummaryCallback
+12-02 11:56:53 I added default ProgressCallback(every_n_updates=1)
+12-02 11:56:53 I added default TrainTimeCallback(every_n_updates=1)
+12-02 11:56:53 I added default OnlineLossCallback(every_n_updates=1)
+12-02 11:56:53 I added default LrCallback(every_n_updates=50)
+12-02 11:56:53 I added default FreezerCallback(every_n_updates=50)
+12-02 11:56:53 I added default OnlineLossCallback(every_n_updates=50)
+12-02 11:56:54 I UPT full-graph tensor-model compilation; batch preparation and loss remain outside
+12-02 11:56:54 I ------------------
+12-02 11:56:54 I PREPARE TRAINER
+12-02 11:56:54 I calculating batch_size and accumulation_steps (effective_batch_size=32)
+12-02 11:56:54 I effective_batch_size: 32
+12-02 11:56:54 I using provided max_batch_size 16 (16 per device)
+12-02 11:56:54 I batch_size: 16
+12-02 11:56:54 I accumulation_steps: 2
+12-02 11:56:54 I train_batches per epoch: 43 (world_size=1 batch_size=16)
+12-02 11:56:54 I initializing dataloader
+12-02 11:56:54 I OfflineLossCallback(every_n_epochs=1) registered InterleavedSamplerConfig(every_n_epochs=1) dataset_mode='pressure mesh_pos sdf query_pos'
+12-02 11:56:54 I Using paddle.io.DataLoader to wrap kappadata sampler
+12-02 11:56:54 I created paddle dataloader (batch_size=16 num_workers=0)
+12-02 11:56:54 I concatenated dataset properties:
+12-02 11:56:54 I - mode='pressure mesh_pos sdf query_pos' len=700 root_dataset=ShapenetCar
+12-02 11:56:54 I - mode='pressure mesh_pos sdf query_pos' len=189 root_dataset=ShapenetCar
+12-02 11:56:54 I ------------------
+12-02 11:56:54 I BEFORE TRAINING
+12-02 11:56:54 I train: 700 samples
+12-02 11:56:54 I test: 189 samples
+12-02 11:56:54 I parameter counts (trainable | frozen)
+12-02 11:56:54 I  164,298,049 | 0 | total
+12-02 11:56:54 I   57,192,000 | 0 | grid_encoder.rans_grid_convnext
+12-02 11:56:54 I   12,599,040 | 0 | mesh_encoder.rans_perceiver
+12-02 11:56:54 I   85,645,056 | 0 | latent.transformer_model
+12-02 11:56:54 I    8,861,953 | 0 | decoder.rans_perceiver
+12-02 11:56:54 I ------------------
+12-02 11:56:54 I EtaCallback(every_n_updates=1)
+12-02 11:56:54 I DatasetStatsCallback
+12-02 11:56:54 I ParamCountCallback
+12-02 11:56:54 I CopyPreviousConfigCallback
+12-02 11:56:54 I CopyPreviousSummaryCallback
+12-02 11:56:54 I ProgressCallback(every_n_updates=1)
+12-02 11:56:54 I TrainTimeCallback(every_n_updates=1)
+12-02 11:56:54 I OnlineLossCallback(every_n_updates=1)
+12-02 11:56:54 I LrCallback(every_n_updates=50)
+12-02 11:56:54 I FreezerCallback(every_n_updates=50)
+12-02 11:56:54 I OnlineLossCallback(every_n_updates=50)
+12-02 11:56:54 I OfflineLossCallback(every_n_epochs=1)
+12-02 11:56:54 I ------------------
+12-02 11:56:54 I START TRAINING
+12-02 11:56:54 I initializing dataloader workers
+12-02 11:56:54 I initialized dataloader workers
+12-02 11:56:57 W input provided by inputs has no use
+12-02 11:57:01 I Time of auto recompute program: ***** [ 1.2501566410064697 ] ***** seconds.
+12-02 11:58:30 I 0 unused parameters
+12-02 11:58:33 I ------------------
+12-02 11:58:33 I Update 1/1050 (E0_U1_S32)
+12-02 11:58:33 I ETA: 12.03 16.42.32 estimated_duration: 1-04:45:38.19 time_since_last_log: 00:01:38.60 time_per_update: 00:01:38.60 
+12-02 11:58:33 I data=[0.10] update=[98.50]
+12-02 11:58:33 I loss/online/total/U1: 1.0342379212379456
+12-02 11:58:33 I loss/online/x_hat/U1: 1.0342379212379456
+12-02 11:58:36 I ------------------
+12-02 11:58:36 I Update 2/1050 (E0_U2_S64)
+12-02 11:58:36 I ETA: 12.03 02.49.35 estimated_duration: 14:52:40.81 time_since_last_log: 00:00:03.41 time_per_update: 00:00:03.41 
+12-02 11:58:36 I data=[0.00] update=[3.40]
+12-02 11:58:36 I loss/online/total/U1: 12.235959529876709
+12-02 11:58:36 I loss/online/x_hat/U1: 12.235959529876709
+12-02 11:58:39 I ------------------
+12-02 11:58:39 I Update 3/1050 (E0_U3_S96)
+12-02 11:58:39 I ETA: 12.02 22.11.46 estimated_duration: 10:14:51.93 time_since_last_log: 00:00:03.38 time_per_update: 00:00:03.38 
+12-02 11:58:39 I data=[0.00] update=[3.38]
+12-02 11:58:39 I loss/online/total/U1: 1.4201852083206177
+12-02 11:58:39 I loss/online/x_hat/U1: 1.4201852083206177
+12-02 11:58:39 I reached stop_at_update (=3) -> stop training
+12-02 11:58:39 I ------------------
+12-02 11:58:39 I AFTER TRAINING
+12-02 11:58:39 I ------------------
+12-02 11:58:39 I total_train_data_time:   [0.10]
+12-02 11:58:39 I total_update_time: [105.28]
+12-02 11:58:39 I writing 3 log entries to ../../output/UPT/stage1/5tquyue7/primitive/entries.yaml
+12-02 11:58:39 I ------------------
+12-02 11:58:39 I summarize logvalues
+12-02 11:58:39 I loss/online/total/U1/min: 1.0342379212379456
+12-02 11:58:39 I loss/online/x_hat/U1/min: 1.0342379212379456
+12-02 11:58:39 I profiling/train_update_time/0/update/max: 98.49926614499964
+12-02 11:58:39 I full profiling times:
+train: total=106.456817s last=106.456817s count=1
+  EtaCallback(every_n_updates=1): total=0.000000s last=0.000000s count=0
+    before_training: total=0.000059s last=0.000059s count=1
+    track_after_update_step: total=0.000738s last=0.000183s count=3
+    after_update: total=0.000087s last=0.000032s count=3
+    after_training: total=0.000016s last=0.000016s count=1
+  DatasetStatsCallback: total=0.000000s last=0.000000s count=0
+    before_training: total=0.000159s last=0.000159s count=1
+  ParamCountCallback: total=0.000000s last=0.000000s count=0
+    before_training: total=0.001729s last=0.001729s count=1
+  CopyPreviousConfigCallback: total=0.000000s last=0.000000s count=0
+    before_training: total=0.000026s last=0.000026s count=1
+  CopyPreviousSummaryCallback: total=0.000000s last=0.000000s count=0
+    before_training: total=0.000016s last=0.000016s count=1
+  ProgressCallback(every_n_updates=1): total=0.000000s last=0.000000s count=0
+    before_training: total=0.000012s last=0.000012s count=1
+    after_update: total=0.001960s last=0.000519s count=3
+  iterator: total=0.001161s last=0.001161s count=1
+  data_loading: total=0.102287s last=0.000193s count=6
+  update: total=105.279479s last=1.687157s count=6
+    forward: total=96.605176s last=0.292369s count=6
+    backward: total=6.832185s last=1.280430s count=6
+  OnlineLossCallback(every_n_updates=1): total=0.000000s last=0.000000s count=0
+    track_after_accumulation_step: total=0.000266s last=0.000032s count=6
+    after_update: total=0.001994s last=0.000662s count=3
+  OnlineLossCallback(every_n_updates=50): total=0.000000s last=0.000000s count=0
+    track_after_accumulation_step: total=0.000079s last=0.000012s count=6
+  TrainTimeCallback(every_n_updates=1): total=0.000000s last=0.000000s count=0
+    track_after_update_step: total=0.000023s last=0.000008s count=3
+    after_update: total=0.004009s last=0.001174s count=3
+    after_training: total=0.001049s last=0.001049s count=1
+  LrCallback(every_n_updates=50): total=0.000000s last=0.000000s count=0
+    after_update: total=0.000060s last=0.000060s count=1
+  FreezerCallback(every_n_updates=50): total=0.000000s last=0.000000s count=0
+    after_update: total=0.000020s last=0.000020s count=1
+12-02 11:58:39 I ------------------
+12-02 11:58:39 I CLEANUP
+12-02 11:58:39 I ------------------
+12-02 11:58:39 I encountered 3 warnings
+12-02 11:58:39 I encountered 0 errors
+12-02 11:58:40 I ------------------
+12-02 11:58:40 I 265 tensors remaining in memory (cpu+gpu)
+12-02 11:58:40 I 0 tensors remaining in memory (cpu)
+12-02 11:58:40 I 265 tensors remaining in memory (gpu)

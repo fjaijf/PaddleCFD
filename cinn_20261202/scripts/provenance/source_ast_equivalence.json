@@ -1,0 +1,12 @@
+{
+  "normalization": "compare imports individually and sort; compare all remaining AST nodes unchanged",
+  "files": {
+    "examples/UPT/datasets/collators/rans_simformer_nognn_collator.py": true,
+    "ppcfd/models/UPT/encoders/rans_perceiver.py": true,
+    "ppcfd/models/UPT/decoders/rans_perceiver.py": true,
+    "ppcfd/models/UPT/composite/rans_simformer_nognn_sdf_model.py": true,
+    "examples/UPT/trainers/rans_simformer_nognn_sdf_trainer.py": true,
+    "examples/UPT/eval.py": true,
+    "source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py": true
+  }
+}

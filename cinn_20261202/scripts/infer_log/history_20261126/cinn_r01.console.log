@@ -1,0 +1,1942 @@
+all prim enabled:  True
+/home/vipuser/anaconda3/envs/paddlecfd/lib/python3.10/site-packages/paddle/utils/cpp_extension/extension_utils.py:711: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+W1126 06:50:48.625067 76927 gpu_resources.cc:119] Please NOTE: device: 0, GPU Compute Capability: 8.0, Driver API Version: 12.0, Runtime API Version: 11.8
+W1126 06:50:48.626341 76927 gpu_resources.cc:164] device: 0, cuDNN Version: 8.9.
+inference compiler mode: cinn (backend=CINN)
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+W1126 06:50:50.946623 76927 gpu_resources.cc:306] WARNING: device: 0. The installed Paddle is compiled with CUDNN 8.9, but CUDNN version in your machine is 8.9, which may cause serious incompatible bug. Please recompile or reinstall Paddle with compatible CUDNN version.
+W1126 06:50:56.050307 76927 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1126 06:50:56.051067 76927 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1126 06:50:56.053400 76927 build_cinn_pass.cc:68] Time of building group ops (size=26): 0 min 0 s 2 ms
+I1126 06:50:56.057910 76927 add_cinn_pass.cc:296] FusionOp count before lowering : *****[ 3 ]*****
+I1126 06:50:57.184046 76927 add_cinn_pass.cc:310] Time of lowering and compiling program: ***** [ 1 ] ***** seconds.
+I1126 06:50:57.184095 76927 add_cinn_pass.cc:314] Number of ops in the original program is: 38, after lowering it becomes: 17. (compression ratio: 17/38 = 0.447368)
+I1126 06:50:57.187310 76927 pir_interpreter.cc:1619] New Executor is Running ...
+I1126 06:50:57.188205 76927 pir_interpreter.cc:1640] pir interpreter is running by trace mode ...
+W1126 06:51:01.789981 76927 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1126 06:51:01.798130 76927 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1126 06:51:01.814929 76927 build_cinn_pass.cc:68] Time of building group ops (size=860): 0 min 0 s 15 ms
+I1126 06:51:01.963654 76927 add_cinn_pass.cc:296] FusionOp count before lowering : *****[ 74 ]*****
+I1126 06:51:18.760183 76927 add_cinn_pass.cc:310] Time of lowering and compiling program: ***** [ 16 ] ***** seconds.
+I1126 06:51:18.760305 76927 add_cinn_pass.cc:314] Number of ops in the original program is: 1078, after lowering it becomes: 284. (compression ratio: 284/1078 = 0.263451)
+W1126 06:51:19.174468 76927 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+W1126 06:51:19.175521 76927 pattern_rewrite_driver.cc:235] The pattern rewrite did not converge after scanning 10 times
+I1126 06:51:19.176039 76927 build_cinn_pass.cc:68] Time of building group ops (size=10): 0 min 0 s 0 ms
+I1126 06:51:19.178436 76927 add_cinn_pass.cc:296] FusionOp count before lowering : *****[ 1 ]*****
+I1126 06:51:19.855971 76927 add_cinn_pass.cc:310] Time of lowering and compiling program: ***** [ 0 ] ***** seconds.
+I1126 06:51:19.856187 76927 add_cinn_pass.cc:314] Number of ops in the original program is: 19, after lowering it becomes: 9. (compression ratio: 9/19 = 0.473684)
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:185: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:217: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:94: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()
+/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/benchmark_inference_full.py:97: VisibleDeprecationWarning: [93m
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future [0m
+  paddle.device.cuda.synchronize()

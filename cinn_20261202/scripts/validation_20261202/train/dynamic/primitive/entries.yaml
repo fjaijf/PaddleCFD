@@ -1,0 +1,44 @@
+epoch:
+  1: 0
+  2: 0
+  3: 0
+loss/online/total/U1:
+  1: 0.96821328997612
+  2: 12.723720073699951
+  3: 1.395194411277771
+loss/online/x_hat/U1:
+  1: 0.96821328997612
+  2: 12.723720073699951
+  3: 1.395194411277771
+optim/lr/decoder.rans_perceiver:
+  1: 5.946717411988583e-08
+optim/lr/decoder.rans_perceiver/weight_decay=0e0:
+  1: 5.946717411988583e-08
+optim/lr/grid_encoder.rans_grid_convnext:
+  1: 5.946717411988583e-08
+optim/lr/grid_encoder.rans_grid_convnext/weight_decay=0e0:
+  1: 5.946717411988583e-08
+optim/lr/latent.transformer_model:
+  1: 5.946717411988583e-08
+optim/lr/latent.transformer_model/weight_decay=0e0:
+  1: 5.946717411988583e-08
+optim/lr/mesh_encoder.rans_perceiver:
+  1: 5.946717411988583e-08
+optim/lr/mesh_encoder.rans_perceiver/weight_decay=0e0:
+  1: 5.946717411988583e-08
+profiling/time_since_last_log/update:
+  1: 14.184948
+  2: 4.204735
+  3: 3.201184
+profiling/train_data_time/0/update:
+  1: 0.20587021600022126
+  2: 0.000580540000100882
+  3: 0.0006235649998416193
+profiling/train_update_time/0/update:
+  1: 13.96998101500003
+  2: 4.1834225120001065
+  3: 3.1918713940003727
+sample:
+  1: 32
+  2: 64
+  3: 96

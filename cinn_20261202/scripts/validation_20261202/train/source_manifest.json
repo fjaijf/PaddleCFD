@@ -1,0 +1,9 @@
+{
+  "examples/UPT/datasets/collators/rans_simformer_nognn_collator.py": "6e04ee5309f9c4638b7c81eee9a8ae11957086cabed94257a9b6ef27040f0079",
+  "ppcfd/models/UPT/encoders/rans_perceiver.py": "c4ab0f22c5e200cae54b2154b23de29fe226254ff8daed8a8cdb0aed0bc2fbe4",
+  "ppcfd/models/UPT/decoders/rans_perceiver.py": "5561bea5238ae4a66b62726563ada673f5ed7fa7f13b461a45f3d8a94636e0c1",
+  "ppcfd/models/UPT/composite/rans_simformer_nognn_sdf_model.py": "1eee4a16fb42fa3a62af626d3ddfc64452f256a0717d4613b1e77c5096cd3b7b",
+  "examples/UPT/trainers/rans_simformer_nognn_sdf_trainer.py": "94295f5be0636bdc47cfa4125d4a2efc452a8247fd4901cdb0873750558fbf12",
+  "examples/UPT/eval.py": "2a2c82922a9ffdb75261850892b886c7a9f4fc3844733f7494f42cb1483af7ab",
+  "source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py": "eeb58c5c357c14c3345b3eb9d9440ed617b6250f6368b33e3ca5fc5a74f050fd"
+}

@@ -1,0 +1,36 @@
+{
+  "stage_dir": "/root/baidu_98_CFD/UPT_cinn_submission_20261202/output/UPT/stage1/5tquyue7",
+  "wall_time_seconds": 113.30890751300012,
+  "compiler_marker_found": true,
+  "updates": 3,
+  "precision": "bfloat16",
+  "effective_batch_size": 32,
+  "micro_batch_size": 16,
+  "seed": null,
+  "first_update_seconds": 98.49926614499964,
+  "final_loss": 1.4201852083206177,
+  "best_test_loss": null,
+  "windows": {
+    "steady": {
+      "first_update": 2,
+      "last_update": 3,
+      "count": 2,
+      "mean_loss": 6.828072369098663,
+      "std_loss": 5.407887160778046,
+      "mean_update_seconds": 3.390106426500097,
+      "samples_per_second": 9.439231686020074,
+      "samples_per_second_including_data": 9.437372490139374
+    },
+    "late_loss": {
+      "first_update": 2,
+      "last_update": 3,
+      "count": 2,
+      "mean_loss": 6.828072369098663,
+      "std_loss": 5.407887160778046,
+      "mean_update_seconds": 3.390106426500097,
+      "samples_per_second": 9.439231686020074,
+      "samples_per_second_including_data": 9.437372490139374
+    }
+  },
+  "initialization_sha256": "872983f95f9ddf1e6b60dc7e02dcde55c25a3c99165c861f2ece3beb06ee8c2f"
+}

@@ -1,0 +1,36 @@
+{
+  "mode": "cinn",
+  "compiler": "cinn_full",
+  "fixed_sample": {
+    "count": 200,
+    "mean_ms": 12.522727554987796,
+    "median_ms": 12.325356499786722,
+    "p90_ms": 12.969658698057174,
+    "p95_ms": 13.074937900091754,
+    "min_ms": 12.032580001687165,
+    "max_ms": 18.88766899719485,
+    "stdev_ms": 0.6054985858856813,
+    "sample_idx": 0,
+    "num_points": 3586,
+    "first_run_ms": 42921.48987600012,
+    "samples_per_second": 79.85480763747036,
+    "points_per_second": 286359.34018796874
+  },
+  "full_split": {
+    "count": 189,
+    "mean_ms": 12.365851338597682,
+    "median_ms": 12.293509000301128,
+    "p90_ms": 12.74205899972003,
+    "p95_ms": 12.963317000685493,
+    "min_ms": 12.022244998661336,
+    "max_ms": 14.59576500201365,
+    "stdev_ms": 0.33081083193052435,
+    "start_idx": 0,
+    "num_samples": 189,
+    "num_points": 677754,
+    "total_forward_seconds": 2.337145902994962,
+    "samples_per_second": 80.86786527011593,
+    "points_per_second": 289992.1648586357
+  },
+  "prediction_path": "/root/baidu_98_CFD/PaddleCFD/output/UPT/cinn_optimization/20261126_round2/confirmed_inference/cinn_full_r02_prediction.npy"
+}

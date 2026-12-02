@@ -1,0 +1,10 @@
+{
+  "/run_name": {
+    "dynamic": "upt_500_dynamic",
+    "cinn_full": "upt_500_cinn_full"
+  },
+  "/trainer/compiler": {
+    "dynamic": "none",
+    "cinn_full": "cinn"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "examples/UPT/datasets/collators/rans_simformer_nognn_collator.py": {
+    "sha256": "6e04ee5309f9c4638b7c81eee9a8ae11957086cabed94257a9b6ef27040f0079",
+    "matches_previous_optimized_version": true
+  },
+  "ppcfd/models/UPT/encoders/rans_perceiver.py": {
+    "sha256": "f4449a5e1b7a017e3c9f3f1a7371f0b5529e9eb3e4c4f95bff330738fa74ff52",
+    "matches_previous_optimized_version": true
+  },
+  "ppcfd/models/UPT/decoders/rans_perceiver.py": {
+    "sha256": "2177b90bcec6fe1267d07d4d0101e595cea04b45432b06e96ef4751131a3012d",
+    "matches_previous_optimized_version": true
+  },
+  "ppcfd/models/UPT/composite/rans_simformer_nognn_sdf_model.py": {
+    "sha256": "8d7ce5f3aa1674a53dbd62f69a4d2bbaed344b64ec15d83a8a94db64cf08a49c",
+    "matches_previous_optimized_version": true
+  },
+  "examples/UPT/trainers/rans_simformer_nognn_sdf_trainer.py": {
+    "sha256": "94295f5be0636bdc47cfa4125d4a2efc452a8247fd4901cdb0873750558fbf12",
+    "matches_previous_optimized_version": true
+  },
+  "examples/UPT/eval.py": {
+    "sha256": "2a2c82922a9ffdb75261850892b886c7a9f4fc3844733f7494f42cb1483af7ab",
+    "matches_previous_optimized_version": true
+  },
+  "source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py": {
+    "sha256": "e57eb2d918b8fcf96f9adae6fd3e77b7671f58053770baa83d090d91a38a4896",
+    "matches_previous_optimized_version": true
+  },
+  "examples/UPT/benchmark_inference_cinn.py": {
+    "sha256": "1af9181102959ad75f7bdbf6c6a9e9f059d31475a4b0817703470fe56360c739"
+  },
+  "examples/UPT/benchmark_cinn.py": {
+    "sha256": "5d613497a568e41fa036a3c043a7e0969cf54fb8a20cb7e35d0df9f9c9ac3bcd"
+  },
+  "examples/UPT/trainers/base/sgd_trainer.py": {
+    "sha256": "8856999aa6895bb72ddc503bcca65f8bfac7804bc608241542b70c8189f7ff2a"
+  },
+  "ppcfd/models/UPT/encoders/rans_grid_convnext.py": {
+    "sha256": "819372307804ee0fb6dbf333e26ce98e896022f1d81019b5f2e7f495daf64b89"
+  },
+  "source/UPT/KappaModules/kappamodules/convolution/convnext.py": {
+    "sha256": "c423ed3311371bb15a1dcace8bf79a3ecbf82473a7fc091106644959db6eca18"
+  }
+}

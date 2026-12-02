@@ -1,0 +1,50 @@
+{
+  "mode": "dynamic",
+  "exit_code": 0,
+  "stage_id": "u8mbywb2",
+  "stage_log": "/root/baidu_98_CFD/PaddleCFD/output/UPT/stage1/u8mbywb2/log.txt",
+  "wall_time_seconds": 1039.6664486289992,
+  "compiler_marker_found": false,
+  "updates": 500,
+  "effective_batch_size": 32,
+  "precision": "bfloat16",
+  "seed": 0,
+  "windows": {
+    "steady_51_500": {
+      "first_update": 51,
+      "last_update": 500,
+      "count": 450,
+      "mean_loss": 0.3058207871268193,
+      "std_loss": 0.14711879038366688,
+      "min_loss": 0.0936046876013279,
+      "max_loss": 0.6525374054908752,
+      "mean_update_seconds": 1.876640467868864,
+      "median_update_seconds": 1.875321953501043,
+      "samples_per_second": 17.051747816319658,
+      "samples_per_second_including_data": 17.04351950238633
+    },
+    "late_400_500": {
+      "first_update": 400,
+      "last_update": 500,
+      "count": 101,
+      "mean_loss": 0.1388098862354118,
+      "std_loss": 0.019394793040736633,
+      "min_loss": 0.0936046876013279,
+      "max_loss": 0.21499338746070862,
+      "mean_update_seconds": 1.872893306752357,
+      "median_update_seconds": 1.8722514809960558,
+      "samples_per_second": 17.085863826108056,
+      "samples_per_second_including_data": 17.077442616642657
+    }
+  },
+  "first_update_seconds": 6.846191708998958,
+  "final_update_loss": 0.11742960661649704,
+  "best_test_loss": 0.11769473552703857,
+  "initialization_signature": "872983f95f9ddf1e6b60dc7e02dcde55c25a3c99165c861f2ece3beb06ee8c2f",
+  "seed_from_resolved_config": null,
+  "seed_source": "training_500.yaml; resolved config omits seed",
+  "late_loss_subwindows": {
+    "400_449": 0.14282284766435624,
+    "450_500": 0.13487561032468198
+  }
+}

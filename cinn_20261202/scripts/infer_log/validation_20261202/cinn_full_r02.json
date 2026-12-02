@@ -1,0 +1,38 @@
+{
+  "mode": "cinn",
+  "compiler": "cinn_full",
+  "paddle_version": "3.0.0",
+  "device": "gpu:0",
+  "fixed_sample": {
+    "count": 200,
+    "mean_ms": 11.975032335012656,
+    "median_ms": 11.910117000070386,
+    "p90_ms": 12.120452900035161,
+    "p95_ms": 12.227198149798824,
+    "min_ms": 11.840401999961614,
+    "max_ms": 14.415413999813609,
+    "stdev_ms": 0.22949158652435872,
+    "sample_idx": 0,
+    "num_points": 3586,
+    "first_run_ms": 46945.177156999765,
+    "samples_per_second": 83.50708140271114,
+    "points_per_second": 299456.39391012216
+  },
+  "full_split": {
+    "count": 189,
+    "mean_ms": 11.999430703699593,
+    "median_ms": 11.932314999739901,
+    "p90_ms": 12.216637999881641,
+    "p95_ms": 12.311970999871846,
+    "min_ms": 11.85743399992134,
+    "max_ms": 12.861901000178477,
+    "stdev_ms": 0.15822873336316143,
+    "start_idx": 0,
+    "num_samples": 189,
+    "num_points": 677754,
+    "total_forward_seconds": 2.267892402999223,
+    "samples_per_second": 83.3372869674297,
+    "points_per_second": 298847.51106520294
+  },
+  "prediction_path": "/root/baidu_98_CFD/UPT_cinn_submission_20261202/output/UPT/upload_validation/infer/cinn_full_r02_prediction.npy"
+}

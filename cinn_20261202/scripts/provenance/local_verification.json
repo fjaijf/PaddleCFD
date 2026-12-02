@@ -1,0 +1,16 @@
+{
+  "dynamic": {
+    "updates": 500,
+    "raw_log_loss_values": 500,
+    "aggregates_match_original": true
+  },
+  "cinn_full": {
+    "updates": 500,
+    "raw_log_loss_values": 500,
+    "aggregates_match_original": true
+  },
+  "training_config_matches_500_step_run_except_name": true,
+  "syntax": true,
+  "cli_help_without_paddle": true,
+  "invalid_update_count_rejected": true
+}
