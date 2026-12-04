@@ -1,0 +1,255 @@
+diff --git a/examples/UPT/README.md b/examples/UPT/README.md
+index 8f46e17..13f06d6 100644
+--- a/examples/UPT/README.md
++++ b/examples/UPT/README.md
+@@ -302,3 +302,25 @@ python eval.py \
+ ```
+ 
+ 开启 `--save_predictions` 后，会在输出目录下额外生成 `predictions/*.npz`，完整 test 集会占用更多磁盘空间。
++
++
++## 7. CINN 性能测试
++
++在仓库根目录使用已有的统一入口；它会调用 `test/cinn/cases/upt.py`：
++
++```bash
++cd "$PADDLECFD_ROOT"
++# UPT case 在 CUDA 上默认使用 4096 MB cuDNN 工作区，两种模式相同。
++# 显存受限时可在启动前覆盖，例如：
++# export FLAGS_conv_workspace_size_limit=512
++python test/cinn/run_cinn_test.py \
++  --cases upt --devices 0 \
++  --iters 600 --warmup 5 \
++  --output-dir output/UPT/cinn_unified
++```
++
++UPT case 在构建模型前通过 `paddle.set_flags` 配置工作区，并在两种模式的日志中打印实际值；默认 4096 MB，显式设置 `FLAGS_conv_workspace_size_limit` 时使用该值。工作区设置用于 cuDNN 的卷积算法选择，动态图和 CINN 都可能受益；它不改变模型参数、checkpoint 格式或优化器设置。额外工作区会增加显存需求，应按设备容量选择。此默认值只用于 UPT case，原有训练、推理入口及其他 case 保持各自设置；非 CUDA 设备跳过该配置。
++
++当前 UPT case 使用 batch size 16（每个 batch 更新一次，不做梯度累积）、每个样本 3586 个点、32³ SDF 的合成输入；参数和输入为 FP32，注意力内部仍按模型原有逻辑转换为 BF16。该 case 为固定等长点集提供密集索引，并使用 `FULL_GRAPH=True`；已有固定输入文件缺少这些索引时，会在前向入口补充，原始输入和标签保持不变。报告性能时应同时记录输入规模、工作区大小、编译方式，以及排除预热后的稳态耗时。
++
++注意力实现把 QKV/KV 的精度转换移到拆分之前，保留原有注意力精度、mask 处理和参数名称；LayerNorm3d 使用显式转置表示相同的通道布局变换。比较精度时仍需检查前向 loss、反向梯度以及训练日志；合成输入上的性能和 loss 对照不代表 ShapeNetCar 测试集 metric 已通过验收。
+diff --git a/source/UPT/KappaModules/kappamodules/attention/dot_product_attention.py b/source/UPT/KappaModules/kappamodules/attention/dot_product_attention.py
+index 5623402..a034c23 100644
+--- a/source/UPT/KappaModules/kappamodules/attention/dot_product_attention.py
++++ b/source/UPT/KappaModules/kappamodules/attention/dot_product_attention.py
+@@ -1,9 +1,10 @@
+ import paddle
+ import paddle.nn.functional as F
++
+ from kappamodules.functional.pos_embed import relative_position_indices
+-from kappamodules.init import (init_truncnormal_zero_bias,
+-                               init_xavier_uniform_merged_linear,
+-                               init_xavier_uniform_zero_bias)
++from kappamodules.init import init_truncnormal_zero_bias
++from kappamodules.init import init_xavier_uniform_merged_linear
++from kappamodules.init import init_xavier_uniform_zero_bias
+ 
+ 
+ class DotProductAttention(paddle.nn.Layer):
+@@ -35,13 +36,9 @@ class DotProductAttention(paddle.nn.Layer):
+             self.rel_pos_idx = None
+         elif rel_pos_bias == "learnable":
+             assert seqlens is not None
+-            rel_pos_idx, num_distinct_distances = relative_position_indices(
+-                seqlens=seqlens, num_aux_tokens=1
+-            )
++            rel_pos_idx, num_distinct_distances = relative_position_indices(seqlens=seqlens, num_aux_tokens=1)
+             self.register_buffer("rel_pos_idx", rel_pos_idx)
+-            self.rel_pos_bias_table = paddle.nn.Parameter(
+-                paddle.empty(num_distinct_distances, num_heads)
+-            )
++            self.rel_pos_bias_table = paddle.nn.Parameter(paddle.empty(num_distinct_distances, num_heads))
+         else:
+             raise NotImplementedError
+         self.proj = paddle.nn.Linear(dim, dim, bias_attr=proj_bias)
+@@ -80,7 +77,6 @@ class DotProductAttention(paddle.nn.Layer):
+             self.qkv(x),
+             shape=[0, 0, 3, self.num_heads, self.head_dim],
+         )
+-        q, k, v = paddle.unstack(qkv, axis=2)
+         if self.rel_pos_bias_table is not None:
+             assert attn_mask is None
+             seqlen = x.shape[1]
+@@ -94,24 +90,21 @@ class DotProductAttention(paddle.nn.Layer):
+                 shape=[*self.rel_pos_idx.shape, -1],
+             )
+             attn_mask = paddle.transpose(attn_mask, perm=[2, 0, 1]).unsqueeze(0)
+-            attn_mask = attn_mask.cast(q.dtype)
++            attn_mask = attn_mask.cast(qkv.dtype)
+ 
+         orig_dtype = x.dtype
+         if x.dtype == paddle.float32:
+-            # 使用 bfloat16 是最推荐的，因为它动态范围大，CFD 模拟不容易崩
+-            q = q.cast(paddle.bfloat16)
+-            k = k.cast(paddle.bfloat16)
+-            v = v.cast(paddle.bfloat16)
++            # Cast the packed projection once before splitting Q/K/V. This
++            # preserves the attention dtype and avoids three separate casts.
++            qkv = qkv.cast(paddle.bfloat16)
+             if attn_mask is not None:
+                 attn_mask = attn_mask.cast(paddle.bfloat16)
+-        x = paddle.nn.functional.scaled_dot_product_attention(
+-            q, k, v, attn_mask=attn_mask
+-        )
++        q, k, v = paddle.unstack(qkv, axis=2)
++        x = paddle.nn.functional.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
+         if x.dtype != orig_dtype:
+             x = x.cast(orig_dtype)
+         x = paddle.flatten(x, start_axis=2, stop_axis=3)
+ 
+-
+         # scale = 1.0 / paddle.sqrt(paddle.to_tensor(self.head_dim, dtype=q.dtype))
+         # attn = paddle.matmul(q, k.transpose([0, 1, 3, 2])) * scale
+         # if attn_mask is not None:
+diff --git a/source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py b/source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py
+index 7db81b5..3ae498b 100644
+--- a/source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py
++++ b/source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py
+@@ -58,7 +58,6 @@ class PerceiverAttention(paddle.nn.Layer):
+             kv,
+             shape=[0, 0, 2, self.num_heads, self.head_dim],
+         )
+-        k, v = paddle.unstack(kv, axis=2)
+ 
+         orig_dtype = q.dtype
+         use_bfloat16 = (
+@@ -67,8 +66,10 @@ class PerceiverAttention(paddle.nn.Layer):
+         if use_bfloat16:
+             # Prefer bfloat16 on CUDA for speed while keeping CPU path in float32.
+             q = q.cast(paddle.bfloat16)
+-            k = k.cast(paddle.bfloat16)
+-            v = v.cast(paddle.bfloat16)
++            # Keep the key/value projection packed through the dtype cast.
++            kv = kv.cast(paddle.bfloat16)
++
++        k, v = paddle.unstack(kv, axis=2)
+ 
+         if attn_mask is not None:
+             # SDPA takes additive bias; bool True denotes a valid key.
+diff --git a/source/UPT/KappaModules/kappamodules/layers/layernorm.py b/source/UPT/KappaModules/kappamodules/layers/layernorm.py
+index ba76762..b3312b4 100644
+--- a/source/UPT/KappaModules/kappamodules/layers/layernorm.py
++++ b/source/UPT/KappaModules/kappamodules/layers/layernorm.py
+@@ -20,29 +20,21 @@ class LayerNorm2d(paddle.nn.Layer):
+         self.layer = paddle.nn.LayerNorm(*args, **kwargs)
+ 
+     def forward(self, x):
+-        x = einops.rearrange(
+-            x, "batch_size dim height width -> batch_size height width dim"
+-        )
++        x = einops.rearrange(x, "batch_size dim height width -> batch_size height width dim")
+         x = self.layer(x)
+-        x = einops.rearrange(
+-            x, "batch_size height width dim -> batch_size dim height width"
+-        )
++        x = einops.rearrange(x, "batch_size height width dim -> batch_size dim height width")
+         return x
+ 
+ 
+ class LayerNorm3d(paddle.nn.Layer):
+     def __init__(self, *args, **kwargs):
+         super().__init__()
+-        if 'eps' in kwargs:
+-            kwargs['epsilon'] = kwargs.pop('eps')
++        if "eps" in kwargs:
++            kwargs["epsilon"] = kwargs.pop("eps")
+         self.layer = paddle.nn.LayerNorm(*args, **kwargs)
+ 
+     def forward(self, x):
+-        x = einops.rearrange(
+-            x, "batch_size dim height width depth -> batch_size height width depth dim"
+-        )
++        x = paddle.transpose(x, perm=[0, 2, 3, 4, 1])
+         x = self.layer(x)
+-        x = einops.rearrange(
+-            x, "batch_size height width depth dim -> batch_size dim height width depth"
+-        )
++        x = paddle.transpose(x, perm=[0, 4, 1, 2, 3])
+         return x
+diff --git a/test/cinn/cases/upt.py b/test/cinn/cases/upt.py
+index e0fdfc4..c3d0933 100644
+--- a/test/cinn/cases/upt.py
++++ b/test/cinn/cases/upt.py
+@@ -1,5 +1,6 @@
+ """UPT (RansSimformerNognnSdfModel) on ShapeNetCar pressure
+ (examples/UPT/yamls/shapenetcar/upt/dim768_seq1024sdf512_cnext_lr5e4_sd02_reprcnn_grn_grid32.yaml)."""
++
+ import importlib.util
+ import os
+ import sys
+@@ -15,19 +16,19 @@ NOTE = (
+     "channels instead of the preprocessed ShapeNetCar .th files; query points = mesh "
+     "points as with num_query_points_ratio=None; latent drop_path_rate 0.2 set to 0 so both "
+     "modes are deterministic; trainer bf16 autocast not used (DotProductAttention still "
+-    "casts q/k/v to bf16 itself); harness Adam, the example AdamW wd 0.05 + warmup-cosine"
++    "casts q/k/v to bf16 itself); harness Adam instead of the example AdamW wd 0.05 + "
++    "warmup-cosine; full-graph CINN; CUDA convolution workspace defaults to 4096 MB "
++    "in both modes (override with FLAGS_conv_workspace_size_limit)"
+ )
+-BATCH_SIZE = 16  # max_batch_size, effective 32 via 2 accumulation steps
++BATCH_SIZE = 16  # One optimizer update per batch; the unified runner does not accumulate gradients.
+ N_POINTS = 3586
+ GRID = 32
+ LEARNING_RATE = 5e-4
+-# SgdTrainer.wrap_compile uses paddle.jit.to_static(model, backend="CINN") without
+-# full_graph, i.e. SOT: the dense-batching helpers call int(batch.max()) and loop over
+-# per-sample counts, which AST full_graph=True cannot trace
+-FULL_GRAPH = False
+-# With SOT dynamic shapes the einops.rearrange calls in kappamodules LayerNorm3d get a
+-# symbolic perm and Tensor.transpose fails ("'transpose' is not a callable object");
+-# every UPT step has the same shapes here, so trace with static shapes instead
++DEFAULT_CONV_WORKSPACE_MB = 4096
++# The fixed equal-length fixture uses the same dense indices as the optimized
++# UPT collator, so batching/unbatching no longer needs data-dependent Python.
++FULL_GRAPH = True
++# Keep the synthetic workload's existing shape policy.
+ os.environ.setdefault("SOT_ALLOW_DYNAMIC_SHAPE", "False")
+ 
+ 
+@@ -49,7 +50,20 @@ def _setup_paths():
+     return sys.modules["models"]
+ 
+ 
++def _configure_workspace():
++    # The runner imports Paddle before importing the case, so setting os.environ
++    # alone here would not update Paddle's already initialized flag.
++    if not paddle.is_compiled_with_cuda() or not paddle.device.get_device().startswith("gpu"):
++        return
++    flag = "FLAGS_conv_workspace_size_limit"
++    workspace_mb = int(os.environ.get(flag, DEFAULT_CONV_WORKSPACE_MB))
++    paddle.set_flags({flag: workspace_mb})
++    actual_mb = paddle.get_flags([flag])[flag]
++    print(f"[UPT benchmark] {flag}={actual_mb} MB (applies to dynamic and CINN)", flush=True)
++
++
+ def build_model():
++    _configure_workspace()
+     models = _setup_paths()
+     model = models.model_from_kwargs(
+         kind="rans_simformer_nognn_sdf_model",
+@@ -98,6 +112,10 @@ class Wrapper(paddle.nn.Layer):
+     def __init__(self, model):
+         super().__init__()
+         self.model = model
++        # Prepare fixed layout indices outside the timed forward/backward loop.
++        indices = paddle.arange(BATCH_SIZE * N_POINTS, dtype="int64")
++        self.register_buffer("mesh_dense_indices", indices.reshape([BATCH_SIZE, N_POINTS]), persistable=False)
++        self.register_buffer("query_keep_indices", indices, persistable=False)
+ 
+     def forward(self, **inputs):
+         return self.model(**inputs)
+@@ -121,6 +139,14 @@ def build_batch():
+ 
+ 
+ def forward(model, inputs):
++    # Also support saved fixtures produced before the optimized indices existed.
++    # This case guarantees BATCH_SIZE equal-length, contiguous groups of N_POINTS.
++    if "mesh_dense_indices" not in inputs or "query_keep_indices" not in inputs:
++        inputs = dict(inputs)
++        if "mesh_dense_indices" not in inputs:
++            inputs["mesh_dense_indices"] = model.mesh_dense_indices
++        if "query_keep_indices" not in inputs:
++            inputs["query_keep_indices"] = model.query_keep_indices
+     return model(**inputs)["x_hat"]
+ 
+ 

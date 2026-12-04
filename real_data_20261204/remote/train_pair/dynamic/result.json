@@ -1,0 +1,36 @@
+{
+  "stage_dir": "/root/baidu_98_CFD/PaddleCFD/output/UPT/stage1/injgy4vr",
+  "wall_time_seconds": 671.9234560820005,
+  "compiler_marker_found": false,
+  "updates": 500,
+  "precision": "bfloat16",
+  "effective_batch_size": 32,
+  "micro_batch_size": 16,
+  "seed": null,
+  "first_update_seconds": 3.2834856570007105,
+  "final_loss": 0.12475955486297607,
+  "best_test_loss": 0.13309119641780853,
+  "windows": {
+    "steady": {
+      "first_update": 51,
+      "last_update": 500,
+      "count": 450,
+      "mean_loss": 0.32113241521848573,
+      "std_loss": 0.14226171449060748,
+      "mean_update_seconds": 1.191944657424477,
+      "samples_per_second": 26.846884040023106,
+      "samples_per_second_including_data": 26.836900136665157
+    },
+    "late_loss": {
+      "first_update": 400,
+      "last_update": 500,
+      "count": 101,
+      "mean_loss": 0.14879401551909965,
+      "std_loss": 0.02150853178765909,
+      "mean_update_seconds": 1.1915989436734835,
+      "samples_per_second": 26.854673017206444,
+      "samples_per_second_including_data": 26.84520651376037
+    }
+  },
+  "initialization_sha256": "872983f95f9ddf1e6b60dc7e02dcde55c25a3c99165c861f2ece3beb06ee8c2f"
+}

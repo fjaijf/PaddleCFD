@@ -1,0 +1,220 @@
+{
+  "method": {
+    "real_dataset": "ShapeNetCar",
+    "samples": 889,
+    "train_samples": 700,
+    "test_samples": 189,
+    "updates_each": 500,
+    "steady_updates": [
+      51,
+      500
+    ],
+    "loss_window": [
+      400,
+      500
+    ],
+    "effective_batch": 32,
+    "microbatch": 16,
+    "precision": "BF16",
+    "optimizer": "AdamW",
+    "lr": 0.0005,
+    "schedule": "original warmup-cosine 50 epochs, stop at 500 updates",
+    "drop_path": 0.2,
+    "workspace_mb": 4096,
+    "source_changes_during_run": false,
+    "independent_pairs": 1,
+    "core_only_full_graph": true,
+    "seed": 0
+  },
+  "current": {
+    "runs": {
+      "dynamic": {
+        "stage_dir": "/root/baidu_98_CFD/PaddleCFD/output/UPT/stage1/injgy4vr",
+        "wall_time_seconds": 671.9234560820005,
+        "compiler_marker_found": false,
+        "updates": 500,
+        "precision": "bfloat16",
+        "effective_batch_size": 32,
+        "micro_batch_size": 16,
+        "seed": null,
+        "first_update_seconds": 3.2834856570007105,
+        "final_loss": 0.12475955486297607,
+        "best_test_loss": 0.13309119641780853,
+        "windows": {
+          "steady": {
+            "first_update": 51,
+            "last_update": 500,
+            "count": 450,
+            "mean_loss": 0.32113241521848573,
+            "std_loss": 0.14226171449060748,
+            "mean_update_seconds": 1.191944657424477,
+            "samples_per_second": 26.846884040023106,
+            "samples_per_second_including_data": 26.836900136665157
+          },
+          "late_loss": {
+            "first_update": 400,
+            "last_update": 500,
+            "count": 101,
+            "mean_loss": 0.14879401551909965,
+            "std_loss": 0.02150853178765909,
+            "mean_update_seconds": 1.1915989436734835,
+            "samples_per_second": 26.854673017206444,
+            "samples_per_second_including_data": 26.84520651376037
+          }
+        },
+        "initialization_sha256": "872983f95f9ddf1e6b60dc7e02dcde55c25a3c99165c861f2ece3beb06ee8c2f"
+      },
+      "cinn": {
+        "stage_dir": "/root/baidu_98_CFD/PaddleCFD/output/UPT/stage1/uimqqg8w",
+        "wall_time_seconds": 662.9993694379991,
+        "compiler_marker_found": true,
+        "updates": 500,
+        "precision": "bfloat16",
+        "effective_batch_size": 32,
+        "micro_batch_size": 16,
+        "seed": null,
+        "first_update_seconds": 69.82013494400053,
+        "final_loss": 0.12301676347851753,
+        "best_test_loss": 0.11621127277612686,
+        "windows": {
+          "steady": {
+            "first_update": 51,
+            "last_update": 500,
+            "count": 450,
+            "mean_loss": 0.3138784010294411,
+            "std_loss": 0.1452154844904377,
+            "mean_update_seconds": 0.9496986509911666,
+            "samples_per_second": 33.694898867764785,
+            "samples_per_second_including_data": 33.59201851365808
+          },
+          "late_loss": {
+            "first_update": 400,
+            "last_update": 500,
+            "count": 101,
+            "mean_loss": 0.14185372216276604,
+            "std_loss": 0.021969231019210434,
+            "mean_update_seconds": 0.9495553744752332,
+            "samples_per_second": 33.699983023828004,
+            "samples_per_second_including_data": 33.58099723909296
+          }
+        },
+        "initialization_sha256": "872983f95f9ddf1e6b60dc7e02dcde55c25a3c99165c861f2ece3beb06ee8c2f"
+      }
+    },
+    "comparison": {
+      "training_throughput_gain_percent": 25.507670899657175,
+      "late_loss_absolute_difference": -0.0069402933563336155,
+      "late_loss_relative_difference_percent": -4.664363235390157
+    },
+    "source_sha256": {
+      "examples/UPT/datasets/collators/rans_simformer_nognn_collator.py": "6e04ee5309f9c4638b7c81eee9a8ae11957086cabed94257a9b6ef27040f0079",
+      "ppcfd/models/UPT/encoders/rans_perceiver.py": "f4449a5e1b7a017e3c9f3f1a7371f0b5529e9eb3e4c4f95bff330738fa74ff52",
+      "ppcfd/models/UPT/decoders/rans_perceiver.py": "2177b90bcec6fe1267d07d4d0101e595cea04b45432b06e96ef4751131a3012d",
+      "ppcfd/models/UPT/composite/rans_simformer_nognn_sdf_model.py": "8d7ce5f3aa1674a53dbd62f69a4d2bbaed344b64ec15d83a8a94db64cf08a49c",
+      "examples/UPT/trainers/rans_simformer_nognn_sdf_trainer.py": "94295f5be0636bdc47cfa4125d4a2efc452a8247fd4901cdb0873750558fbf12",
+      "examples/UPT/eval.py": "2a2c82922a9ffdb75261850892b886c7a9f4fc3844733f7494f42cb1483af7ab",
+      "source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py": "c3b6e7c693c7bfd10099e716477ec4aeaf6eacb54569eb6f843140b3fadcb505"
+    },
+    "method": {
+      "step": "one optimizer update including gradient accumulation",
+      "compile_scope": "core model, full_graph=True; preparation and loss remain outside",
+      "timing": "CUDA-synchronized trainer update time; excludes data/eval/logs and warmup",
+      "precision_note": "BF16 trainer; attention internally uses BF16 even without autocast",
+      "python": "3.10.22 (main, Oct 29 2026, 20:33:25) [GCC 14.3.0]"
+    }
+  },
+  "accuracy": {
+    "window": [
+      400,
+      500
+    ],
+    "tolerance": 0.01,
+    "rule": "abs(dynamic-cinn)/max(1,abs(dynamic))",
+    "allowed_outliers": 10,
+    "outliers": 60,
+    "mean_mixed_diff": 0.01914189792800658,
+    "max_mixed_diff": 0.07098565995693207,
+    "dynamic_mean_loss": 0.14879401551909965,
+    "cinn_mean_loss": 0.14185372216276604,
+    "relative_difference_of_means_percent": -4.664363235390157,
+    "status": "ACC_FAIL",
+    "all_losses_finite": true,
+    "cosine_similarity": 0.9857943724584939,
+    "outlier_steps": [
+      401,
+      403,
+      405,
+      406,
+      407,
+      408,
+      409,
+      410,
+      412,
+      413,
+      414,
+      415,
+      416,
+      417,
+      420,
+      422,
+      425,
+      426,
+      427,
+      428,
+      430,
+      432,
+      436,
+      438,
+      439,
+      440,
+      441,
+      442,
+      443,
+      444,
+      445,
+      446,
+      448,
+      449,
+      452,
+      453,
+      456,
+      459,
+      461,
+      462,
+      463,
+      465,
+      467,
+      469,
+      470,
+      471,
+      472,
+      473,
+      477,
+      478,
+      482,
+      483,
+      484,
+      486,
+      487,
+      489,
+      491,
+      492,
+      493,
+      494
+    ]
+  },
+  "historical_20261126": {
+    "steady_51_500": {
+      "training_throughput_gain_percent": 15.455771159541598,
+      "mean_loss_relative_difference_percent": 5.087716894856609,
+      "mean_loss_absolute_difference": 0.01555929585463467
+    },
+    "late_400_500": {
+      "training_throughput_gain_percent": 15.022098609524924,
+      "mean_loss_relative_difference_percent": 6.079707468443329,
+      "mean_loss_absolute_difference": 0.00843923502039201
+    }
+  },
+  "total_wall_seconds": 1335.5321244879997,
+  "note": "No full-convergence claim; comparison to historical measurements is across different runs, with workspace and code changed."
+}

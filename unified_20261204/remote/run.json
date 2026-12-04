@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/home/vipuser/anaconda3/envs/paddlecfd/bin/python",
+    "-u",
+    "/root/baidu_98_CFD/PaddleCFD/test/cinn/run_cinn_test.py",
+    "--cases",
+    "upt",
+    "--devices",
+    "0",
+    "--iters",
+    "600",
+    "--warmup",
+    "5",
+    "--output-dir",
+    "/root/baidu_98_CFD/PaddleCFD/output/UPT/unified_case_config_20261204_181854/results",
+    "--reuse-inputs"
+  ],
+  "pid": 15432,
+  "started_unix": 1796379544.0879517,
+  "runner_unchanged": true
+}

@@ -1,0 +1,9 @@
+{
+  "python": "3.10.22 (main, Oct 29 2026, 20:33:25) [GCC 14.3.0]",
+  "gpu": "name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], driver_version\nNVIDIA A100-SXM4-80GB, 81920 MiB, 4 MiB, 0 %, 525.60.11\n",
+  "selected_env": {
+    "FLAGS_conv_workspace_size_limit": "4096"
+  },
+  "paddle_probe": "/home/vipuser/anaconda3/envs/paddlecfd/lib/python3.10/site-packages/paddle/utils/cpp_extension/extension_utils.py:711: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md\n  warnings.warn(warning_message)\n{\"paddle\": \"3.0.0\", \"cuda\": \"11.8\", \"cudnn\": \"8.9.7\", \"workspace\": {\"FLAGS_conv_workspace_size_limit\": 4096}}\n",
+  "hostname": "ubuntuserver"
+}

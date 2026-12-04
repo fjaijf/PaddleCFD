@@ -1,0 +1,97 @@
+{
+  "runs": {
+    "dynamic": {
+      "stage_dir": "/root/baidu_98_CFD/PaddleCFD/output/UPT/stage1/injgy4vr",
+      "wall_time_seconds": 671.9234560820005,
+      "compiler_marker_found": false,
+      "updates": 500,
+      "precision": "bfloat16",
+      "effective_batch_size": 32,
+      "micro_batch_size": 16,
+      "seed": null,
+      "first_update_seconds": 3.2834856570007105,
+      "final_loss": 0.12475955486297607,
+      "best_test_loss": 0.13309119641780853,
+      "windows": {
+        "steady": {
+          "first_update": 51,
+          "last_update": 500,
+          "count": 450,
+          "mean_loss": 0.32113241521848573,
+          "std_loss": 0.14226171449060748,
+          "mean_update_seconds": 1.191944657424477,
+          "samples_per_second": 26.846884040023106,
+          "samples_per_second_including_data": 26.836900136665157
+        },
+        "late_loss": {
+          "first_update": 400,
+          "last_update": 500,
+          "count": 101,
+          "mean_loss": 0.14879401551909965,
+          "std_loss": 0.02150853178765909,
+          "mean_update_seconds": 1.1915989436734835,
+          "samples_per_second": 26.854673017206444,
+          "samples_per_second_including_data": 26.84520651376037
+        }
+      },
+      "initialization_sha256": "872983f95f9ddf1e6b60dc7e02dcde55c25a3c99165c861f2ece3beb06ee8c2f"
+    },
+    "cinn": {
+      "stage_dir": "/root/baidu_98_CFD/PaddleCFD/output/UPT/stage1/uimqqg8w",
+      "wall_time_seconds": 662.9993694379991,
+      "compiler_marker_found": true,
+      "updates": 500,
+      "precision": "bfloat16",
+      "effective_batch_size": 32,
+      "micro_batch_size": 16,
+      "seed": null,
+      "first_update_seconds": 69.82013494400053,
+      "final_loss": 0.12301676347851753,
+      "best_test_loss": 0.11621127277612686,
+      "windows": {
+        "steady": {
+          "first_update": 51,
+          "last_update": 500,
+          "count": 450,
+          "mean_loss": 0.3138784010294411,
+          "std_loss": 0.1452154844904377,
+          "mean_update_seconds": 0.9496986509911666,
+          "samples_per_second": 33.694898867764785,
+          "samples_per_second_including_data": 33.59201851365808
+        },
+        "late_loss": {
+          "first_update": 400,
+          "last_update": 500,
+          "count": 101,
+          "mean_loss": 0.14185372216276604,
+          "std_loss": 0.021969231019210434,
+          "mean_update_seconds": 0.9495553744752332,
+          "samples_per_second": 33.699983023828004,
+          "samples_per_second_including_data": 33.58099723909296
+        }
+      },
+      "initialization_sha256": "872983f95f9ddf1e6b60dc7e02dcde55c25a3c99165c861f2ece3beb06ee8c2f"
+    }
+  },
+  "comparison": {
+    "training_throughput_gain_percent": 25.507670899657175,
+    "late_loss_absolute_difference": -0.0069402933563336155,
+    "late_loss_relative_difference_percent": -4.664363235390157
+  },
+  "source_sha256": {
+    "examples/UPT/datasets/collators/rans_simformer_nognn_collator.py": "6e04ee5309f9c4638b7c81eee9a8ae11957086cabed94257a9b6ef27040f0079",
+    "ppcfd/models/UPT/encoders/rans_perceiver.py": "f4449a5e1b7a017e3c9f3f1a7371f0b5529e9eb3e4c4f95bff330738fa74ff52",
+    "ppcfd/models/UPT/decoders/rans_perceiver.py": "2177b90bcec6fe1267d07d4d0101e595cea04b45432b06e96ef4751131a3012d",
+    "ppcfd/models/UPT/composite/rans_simformer_nognn_sdf_model.py": "8d7ce5f3aa1674a53dbd62f69a4d2bbaed344b64ec15d83a8a94db64cf08a49c",
+    "examples/UPT/trainers/rans_simformer_nognn_sdf_trainer.py": "94295f5be0636bdc47cfa4125d4a2efc452a8247fd4901cdb0873750558fbf12",
+    "examples/UPT/eval.py": "2a2c82922a9ffdb75261850892b886c7a9f4fc3844733f7494f42cb1483af7ab",
+    "source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py": "c3b6e7c693c7bfd10099e716477ec4aeaf6eacb54569eb6f843140b3fadcb505"
+  },
+  "method": {
+    "step": "one optimizer update including gradient accumulation",
+    "compile_scope": "core model, full_graph=True; preparation and loss remain outside",
+    "timing": "CUDA-synchronized trainer update time; excludes data/eval/logs and warmup",
+    "precision_note": "BF16 trainer; attention internally uses BF16 even without autocast",
+    "python": "3.10.22 (main, Oct 29 2026, 20:33:25) [GCC 14.3.0]"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "all_sha256_match": true,
+  "files": 15,
+  "checks": {
+    "remote_run.py": true,
+    "upt.before.py": true,
+    "runner.log": true,
+    "results/summary.md": true,
+    "results/upt/infer_cinn.npz": true,
+    "results/upt/cinn.log": true,
+    "results/upt/dynamic.log": true,
+    "results/upt/infer_dynamic.npz": true,
+    "results/summary.json": true,
+    "controller.log": true,
+    "completion.json": true,
+    "controller_exit": true,
+    "configuration_checks.json": true,
+    "preflight.json": true,
+    "run.json": true
+  },
+  "remote_sha256": {
+    "remote_run.py": "da3b289ee3d33bc6806c76a46d7b628cea23cdf95660ccf51004b5e6d32744ae",
+    "upt.before.py": "d14f95f0b5dd723736f42a23ecb305abad6c154a50b4e5b473b893e26f37f17f",
+    "runner.log": "5d5e8b0c2beb52939d8cd32ef292bff5ef458bb18a8743155402cdf8272000df",
+    "results/summary.md": "0d8e1f7772ea0ac0bd7c9943e12e5984aa784526f2baeacb71c81d29e54a3ed8",
+    "results/upt/infer_cinn.npz": "9221dec701eef3ebfcf7f30a1fc43571ceb113e0d9aae40a4b4fe01d32813104",
+    "results/upt/cinn.log": "37b14ce599e20be52dae0f0a88deebb2cd28b63e1c849e09bea80829a60f6a42",
+    "results/upt/dynamic.log": "df450e30351bf2b1f6dddd623a1e6aed3e18d9ca5c4918de5cd75facfcaa571a",
+    "results/upt/infer_dynamic.npz": "cca79f209086d34dab5d046d60fa3df787186adacf50e24e43ea18102b2b17af",
+    "results/summary.json": "7fa145c9741511396938d24071feded67d0f8e0e4892e67ef19e381d2aeee9bc",
+    "controller.log": "e31fb0ab7ae4a4883643ec645226cdd55907dbbe286522ac80786e52797d0dfe",
+    "completion.json": "46239dd014bc56518cb8013d865d42a13d0b0df7491c47d4936453396027e342",
+    "controller_exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "configuration_checks.json": "9c4e516e8f9cb1496c98fe8ba6a7b63a0a35e9c1a0d131a86e6088e6f6bd8475",
+    "preflight.json": "5744ebd6c0b50b49d98ab0c0d1eb185dbd8fa3a7a1ac016b79fe4b718febfa34",
+    "run.json": "634775bdd060d0d014015e85487f2299fe63c415d4f105ef3817a9f3e36ae0ad"
+  }
+}

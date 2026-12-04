@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-04T09:19:23.264003+00:00",
+  "source_files_verified": 14,
+  "dataset_files_verified": 2667,
+  "samples": 889,
+  "dataset_matches_historical": true,
+  "config_differences": {
+    "name": {
+      "historical": "upt-optimized-full-graph-paired-500-updates",
+      "current": "upt-full-graph-cinn-benchmark"
+    }
+  },
+  "source_sha256": {
+    "test/cinn/upt/train.py": "a1e0796f8c208b9c0348b7323d10d19f0dc40ebc02a4661129f2c96a4b4018b5",
+    "test/cinn/upt/train_entry.py": "0802ed4da6f793eb240c31a241d11bbb9806952f9fc383895e3b7ec9f2b05477",
+    "test/cinn/upt/train.yaml": "bdd1ee78768c8be12886964c0249845b527f513487ee417d8f206cab2a997b24",
+    "test/cinn/upt/common.py": "9d1e8d16a4858ceb1f76da333612515c0aed211b018cca885b6a610cb9ac519e",
+    "examples/UPT/datasets/collators/rans_simformer_nognn_collator.py": "6e04ee5309f9c4638b7c81eee9a8ae11957086cabed94257a9b6ef27040f0079",
+    "examples/UPT/datasets/shapenet_car.py": "15f40651e1d3f0010d37e6d28890801d2d289b3b2ed8c958ca7cb58bbd32d8b7",
+    "ppcfd/models/UPT/encoders/rans_perceiver.py": "f4449a5e1b7a017e3c9f3f1a7371f0b5529e9eb3e4c4f95bff330738fa74ff52",
+    "ppcfd/models/UPT/decoders/rans_perceiver.py": "2177b90bcec6fe1267d07d4d0101e595cea04b45432b06e96ef4751131a3012d",
+    "ppcfd/models/UPT/composite/rans_simformer_nognn_sdf_model.py": "8d7ce5f3aa1674a53dbd62f69a4d2bbaed344b64ec15d83a8a94db64cf08a49c",
+    "examples/UPT/trainers/rans_simformer_nognn_sdf_trainer.py": "94295f5be0636bdc47cfa4125d4a2efc452a8247fd4901cdb0873750558fbf12",
+    "examples/UPT/trainers/base/sgd_trainer.py": "8856999aa6895bb72ddc503bcca65f8bfac7804bc608241542b70c8189f7ff2a",
+    "source/UPT/KappaModules/kappamodules/attention/dot_product_attention.py": "3b31f22d0be5f8d23ad2ea4352907f020666f3415c5998df624d6f3df6fc57e9",
+    "source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py": "c3b6e7c693c7bfd10099e716477ec4aeaf6eacb54569eb6f843140b3fadcb505",
+    "source/UPT/KappaModules/kappamodules/layers/layernorm.py": "2e356eb2ecb2200d29e2ef8d68893f9621c4cff10fede47ec38fe13eba1a1c4a"
+  }
+}

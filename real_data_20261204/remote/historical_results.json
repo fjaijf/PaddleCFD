@@ -1,0 +1,142 @@
+{
+  "method": {
+    "independent_pairs": 1,
+    "updates_per_mode": 500,
+    "same_initial_parameters_verified": true,
+    "initialization_sha256": "872983f95f9ddf1e6b60dc7e02dcde55c25a3c99165c861f2ece3beb06ee8c2f",
+    "steady_update_range": [
+      51,
+      500
+    ],
+    "loss_update_range_inclusive": [
+      400,
+      500
+    ],
+    "training_fps_unit": "samples/s",
+    "timing_excludes_data_loading_evaluation_logging_and_first_50_updates": true,
+    "same_config_both_modes": true,
+    "precision": "bfloat16",
+    "effective_batch_size": 32,
+    "micro_batch_size": 16,
+    "seed": 0,
+    "compilation_scope": "core tensor model only; preparation and loss outside",
+    "order": [
+      "dynamic",
+      "cinn_full"
+    ]
+  },
+  "runs": {
+    "dynamic": {
+      "mode": "dynamic",
+      "exit_code": 0,
+      "stage_id": "u8mbywb2",
+      "stage_log": "/root/baidu_98_CFD/PaddleCFD/output/UPT/stage1/u8mbywb2/log.txt",
+      "wall_time_seconds": 1039.6664486289992,
+      "compiler_marker_found": false,
+      "updates": 500,
+      "effective_batch_size": 32,
+      "precision": "bfloat16",
+      "seed": 0,
+      "windows": {
+        "steady_51_500": {
+          "first_update": 51,
+          "last_update": 500,
+          "count": 450,
+          "mean_loss": 0.3058207871268193,
+          "std_loss": 0.14711879038366688,
+          "min_loss": 0.0936046876013279,
+          "max_loss": 0.6525374054908752,
+          "mean_update_seconds": 1.876640467868864,
+          "median_update_seconds": 1.875321953501043,
+          "samples_per_second": 17.051747816319658,
+          "samples_per_second_including_data": 17.04351950238633
+        },
+        "late_400_500": {
+          "first_update": 400,
+          "last_update": 500,
+          "count": 101,
+          "mean_loss": 0.1388098862354118,
+          "std_loss": 0.019394793040736633,
+          "min_loss": 0.0936046876013279,
+          "max_loss": 0.21499338746070862,
+          "mean_update_seconds": 1.872893306752357,
+          "median_update_seconds": 1.8722514809960558,
+          "samples_per_second": 17.085863826108056,
+          "samples_per_second_including_data": 17.077442616642657
+        }
+      },
+      "first_update_seconds": 6.846191708998958,
+      "final_update_loss": 0.11742960661649704,
+      "best_test_loss": 0.11769473552703857,
+      "initialization_signature": "872983f95f9ddf1e6b60dc7e02dcde55c25a3c99165c861f2ece3beb06ee8c2f",
+      "seed_from_resolved_config": null,
+      "seed_source": "training_500.yaml; resolved config omits seed",
+      "late_loss_subwindows": {
+        "400_449": 0.14282284766435624,
+        "450_500": 0.13487561032468198
+      }
+    },
+    "cinn_full": {
+      "mode": "cinn_full",
+      "exit_code": 0,
+      "stage_id": "6noooa6j",
+      "stage_log": "/root/baidu_98_CFD/PaddleCFD/output/UPT/stage1/6noooa6j/log.txt",
+      "wall_time_seconds": 1046.257540265,
+      "compiler_marker_found": true,
+      "updates": 500,
+      "effective_batch_size": 32,
+      "precision": "bfloat16",
+      "seed": 0,
+      "windows": {
+        "steady_51_500": {
+          "first_update": 51,
+          "last_update": 500,
+          "count": 450,
+          "mean_loss": 0.321380082981454,
+          "std_loss": 0.1420434223068598,
+          "min_loss": 0.10391861200332642,
+          "max_loss": 0.6389304399490356,
+          "mean_update_seconds": 1.6254193697044765,
+          "median_update_seconds": 1.6220491010008118,
+          "samples_per_second": 19.687226937512158,
+          "samples_per_second_including_data": 19.65860781821607
+        },
+        "late_400_500": {
+          "first_update": 400,
+          "last_update": 500,
+          "count": 101,
+          "mean_loss": 0.1472491212558038,
+          "std_loss": 0.022981378700735945,
+          "min_loss": 0.10391861200332642,
+          "max_loss": 0.2100340649485588,
+          "mean_update_seconds": 1.6282899802675517,
+          "median_update_seconds": 1.6263900750018365,
+          "samples_per_second": 19.652519138355157,
+          "samples_per_second_including_data": 19.63745517659304
+        }
+      },
+      "first_update_seconds": 86.03128569999899,
+      "final_update_loss": 0.13709765672683716,
+      "best_test_loss": 0.11899743974208832,
+      "initialization_signature": "872983f95f9ddf1e6b60dc7e02dcde55c25a3c99165c861f2ece3beb06ee8c2f",
+      "seed_from_resolved_config": null,
+      "seed_source": "training_500.yaml; resolved config omits seed",
+      "late_loss_subwindows": {
+        "400_449": 0.15581344842910766,
+        "450_500": 0.13885272206629024
+      }
+    }
+  },
+  "comparison": {
+    "steady_51_500": {
+      "training_throughput_gain_percent": 15.455771159541598,
+      "mean_loss_relative_difference_percent": 5.087716894856609,
+      "mean_loss_absolute_difference": 0.01555929585463467
+    },
+    "late_400_500": {
+      "training_throughput_gain_percent": 15.022098609524924,
+      "mean_loss_relative_difference_percent": 6.079707468443329,
+      "mean_loss_absolute_difference": 0.00843923502039201
+    }
+  }
+}

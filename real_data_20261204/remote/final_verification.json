@@ -1,0 +1,8 @@
+{
+  "source_matches_preflight": true,
+  "initial_weights_match": true,
+  "initial_weights_match_historical": true,
+  "updates_each": 500,
+  "finite_each": true,
+  "cinn_marker": true
+}

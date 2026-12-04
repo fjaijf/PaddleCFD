@@ -1,0 +1,41 @@
+{
+  "python": "3.10.22 (main, Oct 29 2026, 20:33:25) [GCC 14.3.0]",
+  "paddle": "3.0.0",
+  "cuda": "11.8",
+  "cudnn": "8.9.7",
+  "gpu": "NVIDIA A100-SXM4-80GB, 81920 MiB, 525.60.11",
+  "source_sha256": {
+    "test/cinn/run_cinn_test.py": "0f04fc21e76b151baa59ae2cd0158af21133de1ca81b4ea1ea4c1a294152a8c9",
+    "test/cinn/cases/upt.py": "5a986b139fc96966ecc2a7e80d8dd717924836abcde4698dd57dfec827ad7df4",
+    "source/UPT/KappaModules/kappamodules/attention/dot_product_attention.py": "3b31f22d0be5f8d23ad2ea4352907f020666f3415c5998df624d6f3df6fc57e9",
+    "source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py": "c3b6e7c693c7bfd10099e716477ec4aeaf6eacb54569eb6f843140b3fadcb505",
+    "source/UPT/KappaModules/kappamodules/layers/layernorm.py": "2e356eb2ecb2200d29e2ef8d68893f9621c4cff10fede47ec38fe13eba1a1c4a"
+  },
+  "fixture": {
+    "init.pdparams": {
+      "source": "/root/baidu_98_CFD/PaddleCFD/output/UPT/unified_cinn_test_80GB_20261204_135931/results/upt/init.pdparams",
+      "sha256": "97ad97f73bb6a552223e0c1f7c02ca16e98c519e4d4f4a9ee8fb2b71bd3fdf96",
+      "copied_sha256": "97ad97f73bb6a552223e0c1f7c02ca16e98c519e4d4f4a9ee8fb2b71bd3fdf96"
+    },
+    "batch.npz": {
+      "source": "/root/baidu_98_CFD/PaddleCFD/output/UPT/unified_cinn_test_80GB_20261204_135931/results/upt/batch.npz",
+      "sha256": "f3075fc3a155e1fc7c3eb0240b160284b00663e97b8c449ba631138a0fcd5412",
+      "copied_sha256": "f3075fc3a155e1fc7c3eb0240b160284b00663e97b8c449ba631138a0fcd5412"
+    },
+    "batch.json": {
+      "source": "/root/baidu_98_CFD/PaddleCFD/output/UPT/unified_cinn_test_80GB_20261204_135931/results/upt/batch.json",
+      "sha256": "4ea61983539a2ea987e26f7ec234ad81157057c2f4a54d7142ddda7a423d4877",
+      "copied_sha256": "4ea61983539a2ea987e26f7ec234ad81157057c2f4a54d7142ddda7a423d4877"
+    }
+  },
+  "workspace_env_for_runner": null,
+  "flags_set_inside_case": true,
+  "window": [
+    400,
+    500
+  ],
+  "train_tol": 0.01,
+  "max_outliers": 10,
+  "reuse_inputs": true,
+  "started_unix": 1796379544.0874808
+}

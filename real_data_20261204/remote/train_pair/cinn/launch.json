@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/home/vipuser/anaconda3/envs/paddlecfd/bin/python",
+    "-u",
+    "/root/baidu_98_CFD/PaddleCFD/test/cinn/upt/train_entry.py",
+    "--accelerator",
+    "gpu",
+    "--devices",
+    "0",
+    "--wandb_mode",
+    "disabled",
+    "--cuda_profiling",
+    "--compiler",
+    "cinn",
+    "--name",
+    "upt_cinn_test_cinn",
+    "--hp",
+    "/root/baidu_98_CFD/PaddleCFD/output/UPT/real_data_round3_20261204_171753_verified/train_pair/train.yaml"
+  ],
+  "device": "0",
+  "source_sha256": {
+    "examples/UPT/datasets/collators/rans_simformer_nognn_collator.py": "6e04ee5309f9c4638b7c81eee9a8ae11957086cabed94257a9b6ef27040f0079",
+    "ppcfd/models/UPT/encoders/rans_perceiver.py": "f4449a5e1b7a017e3c9f3f1a7371f0b5529e9eb3e4c4f95bff330738fa74ff52",
+    "ppcfd/models/UPT/decoders/rans_perceiver.py": "2177b90bcec6fe1267d07d4d0101e595cea04b45432b06e96ef4751131a3012d",
+    "ppcfd/models/UPT/composite/rans_simformer_nognn_sdf_model.py": "8d7ce5f3aa1674a53dbd62f69a4d2bbaed344b64ec15d83a8a94db64cf08a49c",
+    "examples/UPT/trainers/rans_simformer_nognn_sdf_trainer.py": "94295f5be0636bdc47cfa4125d4a2efc452a8247fd4901cdb0873750558fbf12",
+    "examples/UPT/eval.py": "2a2c82922a9ffdb75261850892b886c7a9f4fc3844733f7494f42cb1483af7ab",
+    "source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py": "c3b6e7c693c7bfd10099e716477ec4aeaf6eacb54569eb6f843140b3fadcb505"
+  }
+}

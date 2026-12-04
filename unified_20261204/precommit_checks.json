@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "check": "Ruff 0.9.8",
+      "returncode": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": "warning: The top-level linter settings are deprecated in favour of their counterparts in the `lint` section. Please update the following options in `pyproject.toml`:\n  - 'ignore' -> 'lint.ignore'\n"
+    },
+    {
+      "check": "Black 25.1.0",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "All done! \\u2728 \\U0001f370 \\u2728\n4 files would be left unchanged.\n"
+    },
+    {
+      "check": "whitespace",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'examples/UPT/README.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'source/UPT/KappaModules/kappamodules/attention/dot_product_attention.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'source/UPT/KappaModules/kappamodules/layers/layernorm.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'test/cinn/cases/upt.py', LF will be replaced by CRLF the next time Git touches it\n"
+    }
+  ],
+  "syntax": [
+    "source/UPT/KappaModules/kappamodules/attention/dot_product_attention.py",
+    "source/UPT/KappaModules/kappamodules/attention/perceiver_attention.py",
+    "source/UPT/KappaModules/kappamodules/layers/layernorm.py",
+    "test/cinn/cases/upt.py"
+  ],
+  "fork_matches_local_HEAD": true
+}

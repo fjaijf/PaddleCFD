@@ -1,0 +1,2 @@
+name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], driver_version
+NVIDIA A100-SXM4-80GB, 81920 MiB, 4 MiB, 0 %, 525.60.11

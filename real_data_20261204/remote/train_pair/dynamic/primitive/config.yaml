@@ -1,0 +1,179 @@
+code/mlp: CVSim
+code/name: initial
+code/tag: ''
+dataloader/num_workers: 0
+dataloader/pin_memory: true
+datasets:
+  test:
+    collators:
+      '0':
+        kind: rans_simformer_nognn_collator
+    concat_pos_to_sdf: true
+    grid_resolution: 32
+    kind: shapenet_car
+    split: test
+  train:
+    collators:
+      '0':
+        kind: rans_simformer_nognn_collator
+    concat_pos_to_sdf: true
+    grid_resolution: 32
+    kind: shapenet_car
+    split: train
+device: NVIDIA A100-SXM4-80GB
+dist/account_name: <ACCOUNT_NAME>
+dist/hostname: ubuntuserver
+dist/nodes: 1
+dist/world_size: 1
+model:
+  decoder:
+    init_weights: truncnormal
+    kind: decoders.rans_perceiver
+    kwargs:
+      dim: 768
+      num_attn_heads: 12
+    optim:
+      kind: adamw
+      lr: 0.0005
+      schedule:
+        '0':
+          end_epoch: 50
+          schedule:
+            exclude_first: true
+            exclude_last: true
+            kind: linear_increasing_schedule
+        '1':
+          schedule:
+            end_value: 1.0e-06
+            exclude_last: true
+            kind: cosine_decreasing_schedule
+      weight_decay: 0.05
+  grid_encoder:
+    depths:
+      '0': 2
+      '1': 2
+      '2': 2
+    depthwise: false
+    dims:
+      '0': 192
+      '1': 384
+      '2': 768
+    global_response_norm: true
+    kernel_size: 3
+    kind: encoders.rans_grid_convnext
+    optim:
+      kind: adamw
+      lr: 0.0005
+      schedule:
+        '0':
+          end_epoch: 50
+          schedule:
+            exclude_first: true
+            exclude_last: true
+            kind: linear_increasing_schedule
+        '1':
+          schedule:
+            end_value: 1.0e-06
+            exclude_last: true
+            kind: cosine_decreasing_schedule
+      weight_decay: 0.05
+    patch_size: 2
+    upsample_mode: nearest
+    upsample_size: 64
+  kind: rans_simformer_nognn_sdf_model
+  latent:
+    drop_path_decay: false
+    drop_path_rate: 0.2
+    init_weights: truncnormal
+    kind: latent.transformer_model
+    kwargs:
+      depth: 12
+      dim: 768
+      num_attn_heads: 12
+    optim:
+      kind: adamw
+      lr: 0.0005
+      schedule:
+        '0':
+          end_epoch: 50
+          schedule:
+            exclude_first: true
+            exclude_last: true
+            kind: linear_increasing_schedule
+        '1':
+          schedule:
+            end_value: 1.0e-06
+            exclude_last: true
+            kind: cosine_decreasing_schedule
+      weight_decay: 0.05
+  mesh_encoder:
+    add_type_token: true
+    init_weights: truncnormal
+    kind: encoders.rans_perceiver
+    kwargs:
+      dim: 768
+      num_attn_heads: 12
+    num_output_tokens: 1024
+    optim:
+      kind: adamw
+      lr: 0.0005
+      schedule:
+        '0':
+          end_epoch: 50
+          schedule:
+            exclude_first: true
+            exclude_last: true
+            kind: linear_increasing_schedule
+        '1':
+          schedule:
+            end_value: 1.0e-06
+            exclude_last: true
+            kind: cosine_decreasing_schedule
+      weight_decay: 0.05
+name: upt-full-graph-cinn-benchmark
+run_name: upt_cinn_test_dynamic
+stage_name: stage1
+trainer:
+  backup_precision: float16
+  callbacks:
+    '0':
+      dataset_key: test
+      every_n_epochs: 1
+      kind: offline_loss_callback
+  compiler: none
+  effective_batch_size: 32
+  kind: rans_simformer_nognn_sdf_trainer
+  log_every_n_epochs: null
+  log_every_n_updates: 1
+  loss_function:
+    kind: elementwise_loss
+    loss_function:
+      kind: mse_loss
+  max_batch_size: 16
+  max_epochs: 50
+  precision: bfloat16
+  stop_at_update: 500
+trainer/accumulation_steps: 2
+trainer/batch_size: 16
+vars:
+  batch_size: 32
+  epochs: 50
+  grid_resolution: 32
+  lr: 0.0005
+  max_batch_size: 16
+  optim:
+    kind: adamw
+    lr: 0.0005
+    schedule:
+      '0':
+        end_epoch: 50
+        schedule:
+          exclude_first: true
+          exclude_last: true
+          kind: linear_increasing_schedule
+      '1':
+        schedule:
+          end_value: 1.0e-06
+          exclude_last: true
+          kind: cosine_decreasing_schedule
+    weight_decay: 0.05

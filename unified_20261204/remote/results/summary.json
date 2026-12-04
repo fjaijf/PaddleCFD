@@ -1,0 +1,75 @@
+{
+  "args": {
+    "cases": "upt",
+    "list": false,
+    "stages": [
+      "infer",
+      "train"
+    ],
+    "iters": 600,
+    "warmup": 5,
+    "devices": "0",
+    "timeout": 1800,
+    "infer_rtol": 0.01,
+    "train_tol": 0.01,
+    "max_outliers": 10,
+    "window": [
+      400,
+      500
+    ],
+    "output_dir": "/root/baidu_98_CFD/PaddleCFD/output/UPT/unified_case_config_20261204_181854/results",
+    "reuse_inputs": true,
+    "python": "/home/vipuser/anaconda3/envs/paddlecfd/bin/python",
+    "worker": null,
+    "work_dir": null
+  },
+  "cases": [
+    {
+      "case": "upt",
+      "device": "0",
+      "infer": {
+        "max_abs_diff": 0.0009412467479705811,
+        "max_rel_diff": 0.0013780789153184185,
+        "pass": true,
+        "dynamic_seconds": 0.2062221530067048,
+        "cinn_seconds": 0.1503116240000903,
+        "cinn_first_iter_seconds": 35.45757145099924,
+        "speedup": 1.3719641070911517
+      },
+      "train": {
+        "window": [
+          400,
+          500
+        ],
+        "window_max_diff": 0.06178450584411621,
+        "window_mean_diff": 0.004960942976545579,
+        "outliers": 14,
+        "outlier_steps": [
+          400,
+          401,
+          402,
+          404,
+          405,
+          406,
+          407,
+          408,
+          410,
+          411,
+          413,
+          415,
+          420,
+          422
+        ],
+        "first_loss_diff": 2.3603291328773032e-06,
+        "final_loss_diff": 0.002076387405395508,
+        "pass": false,
+        "dynamic_seconds": 0.6089233562383378,
+        "cinn_seconds": 0.540146528856761,
+        "cinn_first_iter_seconds": 58.33396983799685,
+        "speedup": 1.1273299442044835
+      },
+      "status": "ACC_FAIL",
+      "num_params": 164298049
+    }
+  ]
+}
